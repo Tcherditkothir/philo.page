@@ -5,20 +5,27 @@
 > Pour le protocole détaillé de recherche et de collation : [`VERIFICATION.md`](./VERIFICATION.md).
 > Pour le guide de contribution GitHub : [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
-## 1. Nature du dépôt et périmètre d'une PR
+## 1. Nature du dépôt, mode de contribution et périmètre d'un lot
 
 **Philo** est un coffre de fiches philosophiques en Markdown (Obsidian + site statique
 [philo.page](https://philo.page)). Les livrables sont des fiches **reliées entre elles**,
 **sourcées** et **vérifiables**.
 
-**Périmètre strict d'une Pull Request (1 PR = 1 sujet) :**
+**Mode de contribution : commit puis push direct sur `main`. Pas de pull request.**
+Le dépôt est privé et maintenu par son propriétaire ; les agents IA y écrivent directement.
+`git push origin <branche>:main` (fast-forward vérifié avec `git merge-base --is-ancestor`),
+jamais `--force`. Le modèle « fork → branche → PR » de [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+ne vaut que pour un contributeur **extérieur** ; un agent qui travaille dans `~/Philo` ne
+l'applique pas.
+
+**Périmètre strict d'un lot (1 lot = 1 sujet = 1 commit) :**
 - **Autorisé** :
   - La fiche cible (penseur, œuvre ou concept)
   - Les liens retour obligatoires dans les fiches liées (bidirectionnalité hub → penseur)
   - Les sources de collation versionnées dans `.collation/` + [`.collation/SOURCES.json`](./.collation/SOURCES.json) si des citations sont collationnées
   - [`INDEX.md`](./INDEX.md), **uniquement** régénéré par `python3 scripts/build_index.py` si une fiche est créée (ne jamais l'éditer à la main)
-- **Interdit dans une PR externe** :
-  - Ne jamais modifier `NOW.md`, `PLAN.md`, `TODO.md`, `JOURNAL.md` ni `PLAN/*` (réservés à la maintenance pour éviter les conflits de merge entre PRs)
+- **Interdit dans un lot** :
+  - Ne jamais modifier `NOW.md`, `PLAN.md`, `TODO.md`, `JOURNAL.md` ni `PLAN/*` sans consigne explicite du propriétaire (fichiers de pilotage, réservés à la maintenance)
   - Ne jamais committer de fichiers d'outils locaux (`.agents/`, `.claude/`, `.cursor/`, `.obsidian/`), de chemins machine (`/Users/...`, `/home/...`) ni de clés/tokens
 
 ## 2. Ordre de lecture au démarrage (contexte minimal)
@@ -46,7 +53,7 @@
 7. **Zéro fuite personnelle ni secret** — aucun chemin système absolu, aucun token, aucune référence d'infrastructure privée.
 8. **Le disque est la seule preuve** — exécuter la porte de qualité complète avant tout commit ; ne jamais annoncer un chiffre sans l'avoir mesuré.
 
-## 4. Structure obligatoire des fiches (contrôlée en CI sur les PRs)
+## 4. Structure obligatoire des fiches (contrôlée en CI sur `main`)
 
 | Type | Dossier | Sections & éléments obligatoires |
 |---|---|---|
@@ -60,12 +67,13 @@
 
 ## 5. Boucle de validation obligatoire
 
-Avant de committer et d'ouvrir la PR, exécuter dans l'ordre :
+Avant de committer et de pousser sur `main`, exécuter dans l'ordre :
 
 ```bash
 python3 scripts/build_index.py                         # si une fiche a été créée ou renommée
 python3 scripts/quality_gate.py                        # porte globale (9 contrôles sur tout le coffre)
-python3 scripts/quality_gate.py --changed --check-urls # porte stricte PR (schéma, sources, URLs, citations)
+python3 scripts/pr_check.py <fiche modifiée> --check-urls  # porte stricte sur les fiches touchées
+python3 scripts/quality_gate.py --changed --check-urls # variante : porte stricte sur tout le diff
 ```
 
 Pour tester une fiche précise sans diff git :
@@ -80,7 +88,17 @@ Si `site/` a été modifié, exécuter aussi :
 npm --prefix site run build
 ```
 
-Ne jamais ouvrir ni fusionner une PR tant que la porte est fermée (`code ≠ 0`). Remplir intégralement [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md).
+Ne jamais pousser sur `main` tant que la porte est fermée (`code ≠ 0`).
+
+**La porte juge le contenu, pas les liens.** Elle valide un code HTTP ; quatre URLs Perseus
+`text=Apol` / `text=Phaed` / `text=Prot` / `text=Lach` ont passé `--check-urls` en répondant
+`200` sur une page « No document found » (2026-12-02). Pour toute URL de source primaire,
+lire le `<title>` et vérifier qu'il nomme bien le texte cité.
+
+**Lancer la porte dans un worktree Orca échoue sur l'hygiène** : le fichier `.git` du worktree
+contient `gitdir: /Users/...`, que `hygiene_check.py` lit comme une fuite de chemin. Ce n'est
+pas une erreur de contenu. Pour un verdict propre, cloner la branche
+(`git clone -b <branche> . /tmp/verif`) et lancer la porte là.
 
 ## 6. Pièges fréquents à éviter (détail : [`VERIFICATION.md`](./VERIFICATION.md))
 
