@@ -93,7 +93,15 @@ Ne jamais pousser sur `main` tant que la porte est fermée (`code ≠ 0`).
 **La porte juge le contenu, pas les liens.** Elle valide un code HTTP ; quatre URLs Perseus
 `text=Apol` / `text=Phaed` / `text=Prot` / `text=Lach` ont passé `--check-urls` en répondant
 `200` sur une page « No document found » (2026-12-02). Pour toute URL de source primaire,
-lire le `<title>` et vérifier qu'il nomme bien le texte cité.
+lancer `python3 scripts/source_check.py <fiche>` : il lit le `<title>`, distingue `MORT`,
+`FAUSSE` (200 sur une page d'erreur), `BLOQUÉ` (anti-bot) et `INJOIGNABLE` (TLS), et sort en
+code 1 sur les deux premiers.
+
+**Protocole de recherche** (le détail et les pièges mesurés : `VERIFICATION.md`, section
+« Recherche : le protocole fixe ») : texte grec par les **TEI de Perseus sur GitHub**, édition
+par `__cts__.xml`, texte français par `scripts/collation.py dump`, imprimé numérisé par
+`scripts/ia_page.py`. Les hôtes injoignables depuis cette machine sont listés là — ne pas les
+confondre avec des pages mortes.
 
 **Lancer la porte dans un worktree Orca échoue sur l'hygiène** : le fichier `.git` du worktree
 contient `gitdir: /Users/...`, que `hygiene_check.py` lit comme une fuite de chemin. Ce n'est

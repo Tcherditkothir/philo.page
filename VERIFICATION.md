@@ -466,6 +466,43 @@ citation marquée « III » ne se vérifie donc **ni** contre l'édition alleman
 Barni, et le pied de fiche doit **nommer l'édition réellement ouverte** — à défaut, dire
 « reproduite par une source secondaire ».
 
+## Recherche : le protocole fixe (mesuré le 2026-12-02)
+
+Une seule voie par type de source, pour cesser de réinventer le scraping à chaque fiche.
+
+| Besoin | Voie unique | Commande / URL |
+|---|---|---|
+| **Grec ou latin, avec Bekker/Stephanus** | **TEI de Perseus sur GitHub** — mots séparés, XML versionné, aucun scraping HTML | `https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml` |
+| Texte grec/latin **clic-à-clic** (locus précis) | Hopper, avec `:section=` explicite | `…/hopper/text?doc=Perseus:text:1999.01.0169:text=Apol.:section=21a` |
+| **Édition / traducteur / millésime** de ce texte grec | `__cts__.xml` du même dossier TEI | `…/data/tlg0059/tlg002/__cts__.xml` → `ti:description` |
+| **Texte français collationnable** | `scripts/collation.py dump` (Wikisource, texte transclus rendu) | `python3 scripts/collation.py dump --page "<Titre>/<chapitre>" --out .collation/x.txt` |
+| Énumérer les sous-pages d'une œuvre Wikisource | API MediaWiki | `/w/api.php?action=query&list=allpages&apprefix=<Titre>/&aplimit=200&format=json` |
+| **Imprimé numérisé, page à page** | Internet Archive (`metadata` puis `scripts/ia_page.py`) | voir le protocole ci-dessus |
+| Doctrine, débats, état de la recherche | SEP, puis IEP | `plato.stanford.edu`, `iep.utm.edu` |
+| **Vérifier qu'une source sert bien son texte** | `scripts/source_check.py` | `python3 scripts/source_check.py <fiche>` |
+
+**Ordre de lecture d'un locus grec** : TEI pour le texte, `__cts__.xml` pour l'édition, Hopper
+pour un lien citable. Jamais l'inverse : `web_fetch` sur une page Perseus **soude les mots**
+(chaque mot est un `<a>`), ce qui interdit toute citation mot à mot.
+
+**Trois pièges mesurés, qui produisent des faux verdicts :**
+
+1. **Un 200 ne prouve rien.** `text=Apol`, `text=Phaed`, `text=Prot`, `text=Lach` renvoient
+   `200` sur une page dont le titre est **« No document found »** ; seules les clés avec point
+   final (`Apol.`, `Phaedo`, `Prot.`, `Lach.`) servent le texte. Lire le `<title>`.
+2. **Un UA complet se fait bloquer.** Sur Perseus, un `User-Agent` « Chrome 140 sur macOS »
+   reçoit **403 « Please update your browser »** ; `Mozilla/5.0 (compatible; …)` reçoit 200.
+   Même hôte, même URL : seul l'UA change.
+3. **Perseus coupe les rafales.** Quatre requêtes d'affilée → `[Errno 54] Connection reset by
+   peer` ; la même URL réessayée seule répond 200. Espacer d'1,5 s, reprendre après 3 s et 6 s.
+
+**Hôtes injoignables depuis cette machine (re-mesuré le 2026-12-02)**, à ne pas confondre avec
+« page morte » : `data.perseus.org` et `scaife-cts.perseus.org` (TLS), `zeno.org` (timeout),
+`gallica.bnf.fr` (403 Cloudflare **même avec un UA de navigateur**), `cairn.info` (403),
+`gutenberg.org` (503 ponctuel). Joignables : `perseus.tufts.edu`, `plato.stanford.edu`,
+`iep.utm.edu`, `archive.org`, `fr/de/it/en.wikisource.org`, `remacle.org` (racine),
+`topostext.org`, `loebclassics.com`, `persee.fr`.
+
 ## Limites assumées
 
 - Une recherche qui ne donne rien ne prouve pas la fausseté : écrire « non vérifié », pas
