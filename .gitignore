@@ -37,3 +37,6 @@ copilot/
 site/node_modules/
 site/dist/
 site/.astro/
+
+# Termes privés de la machine (voir scripts/hygiene_check.py)
+private_terms.txt

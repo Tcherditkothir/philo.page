@@ -41,6 +41,9 @@ SKIP_DIRS = {
 SKIP_FILES = {
     "site/package-lock.json",
     "scripts/hygiene_check.py",
+    # La déclaration des termes privés les contient par nature : la scanner ferait échouer
+    # la porte sur le fichier censé la protéger. Il est ignoré par git, donc jamais publié.
+    "private_terms.txt",
 }
 
 BINARY_EXTS = {
@@ -61,11 +64,41 @@ LEAK_PATTERNS = [
     ("clé Google API", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
     ("token Slack", re.compile(r"\bxox[baprs]-[0-9A-Za-z-]{10,}\b")),
     ("clé privée", re.compile(r"BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY")),
-    ("référence infra privée", re.compile(
-        r"\b(?:zotac-philo-1|soloofboom/rif|patch_pi_web_access|setup-ci-runner|"
-        r"roadmap-monetisation|dsh-research-verify|jeanchri)\b", re.IGNORECASE
-    )),
 ]
+
+# Termes privés de ce dépôt (nom de machine, pseudo, dépôt privé…) : ils ne sont PAS écrits
+# dans ce fichier, sinon le détecteur devient lui-même la fuite qu'il traque — c'est ce qui
+# est arrivé jusqu'au 2026-12-02, et cela a obligé à réécrire l'historique pour les retirer.
+# Ils se déclarent hors du dépôt :
+#   - variable d'environnement PHILO_PRIVATE_TERMS="terme1,terme2"
+#   - ou fichier `private_terms.txt` à la racine, listé dans .gitignore (un terme par ligne)
+PRIVATE_TERMS_FILE = os.path.join(ROOT, "private_terms.txt")
+
+
+def private_terms() -> list[str]:
+    """Les termes privés déclarés hors du dépôt versionné (env, puis fichier ignoré)."""
+    termes: list[str] = []
+    for t in os.environ.get("PHILO_PRIVATE_TERMS", "").split(","):
+        if t.strip():
+            termes.append(t.strip())
+    if os.path.isfile(PRIVATE_TERMS_FILE):
+        with open(PRIVATE_TERMS_FILE, encoding="utf-8", errors="replace") as f:
+            for ligne in f:
+                ligne = ligne.strip()
+                if ligne and not ligne.startswith("#"):
+                    termes.append(ligne)
+    return termes
+
+
+def _motif_termes(termes: list[str]):
+    if not termes:
+        return None
+    alternance = "|".join(re.escape(t) for t in termes)
+    return re.compile(rf"\b(?:{alternance})\b", re.IGNORECASE)
+
+
+if _motif_termes(private_terms()) is not None:
+    LEAK_PATTERNS.append(("référence infra privée", _motif_termes(private_terms())))
 
 
 def check_root_doc_links():
