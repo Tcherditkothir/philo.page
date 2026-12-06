@@ -272,9 +272,22 @@ pour la structure du volume, la numérisation de l'édition Cotta de 1858 (voir 
   folios (numérisation `11916770`) donne **627** à la page de l'*Organon* — notre f. 475 — le volume
   s'achevant au folio **668** (il comprend aussi l'*Entwurf* et un écrit polémique ajouté). C'est par là qu'il est resté dans le commerce,
   puis par le remaniement de **Manfred Schröter** (Munich, 1927 ss.) : d'où une citation standard
-  en pagination **SW** (celle de la SEP), jamais en 1800. ⚠️ **Dossier ouvert** : aucune des sources
-  consultées ne dit si Schelling a **revu** le texte pour cette réimpression, ni s'il l'a retiré ou
-  laissé tomber à un moment ; **ne pas l'affirmer** sans un témoin d'édition.
+  en pagination **SW** (celle de la SEP), jamais en 1800.
+- **Dossier du texte en 1858 — témoin trouvé (2026-12-05)**. Le *Vorwort des Herausgebers* du
+  Bd. 3 (Cotta 1858, signé Eßlingen, septembre 1857, p. [v]–VIII de la numérisation `11916770`)
+  tranche la question de la réimpression : « Es handelte sich hier nicht, wie bei den vorhergehenden
+  Bänden, um Zusammenstellung der Varianten verschiedener Ausgaben » ; puis, pour le *System* :
+  « hier ebenfalls, jedoch erst gegen den Schluß hin, einige Zusätze aus einem Exemplar des
+  Verfassers erhalten ». Autrement dit : le texte n'a **pas** été retiré ni refondu ; il est
+  **réimprimé tel quel**, avec des **suppléments d'auteur** (issus d'un exemplaire annoté) insérés
+  **vers la fin** seulement. Le volume se présente lui-même comme une pièce des « ersten
+  systematischen Werke » (avec l'*Entwurf*), et l'éditeur s'appuie sur les écrits posthumes de
+  Schelling, qui désigne lui-même le *System* comme « Vorübung und Uebergang » (Einleitung in die
+  Philosophie der Mythologie, S. 370, Anm. 1). **Ce qui reste ouvert** : la liste exacte des
+  *Zusätze* et leur localisation (non établie ici, faute d'apparat détaillé numérisé) ; la
+  réimpression Schröter (Munich, 1927 ss.) n'est **pas** numérisée sur Internet Archive (seule y
+  est une traduction espagnole de 1902), et `bwk-bayern.de` ne résout pas en DNS (sonde
+  2026-12-05, `curl` exit 6, https et http).
 
 ## Points de vigilance
 
@@ -314,30 +327,30 @@ pour la structure du volume, la numérisation de l'édition Cotta de 1858 (voir 
   l'intuition de soi, f. 480) et non une simple « potentialité » ; sa traduction ordinaire casse
   l'argument de l'*Allgemeine Anmerkung*.
 
-## Sources et éditions
+## Sources
 
 - **Source primaire (édition collationnée)** : *System des transcendentalen Idealismus*, Tübingen,
-  J. G. Cotta, **1800** — exemplaire Bayer. Staatsbibliothek, numérisation Google / Internet Archive
-  `bub_gb_pNcAAAAAcAAJ_2` (CC-PD-M). **19 citations collationnées mot à mot**, chaque folio relu sur
+  J. G. Cotta, **1800** — exemplaire Bayer. Staatsbibliothek, [numérisation Google / Internet Archive
+  `bub_gb_pNcAAAAAcAAJ_2`](https://archive.org/details/bub_gb_pNcAAAAAcAAJ_2) (CC-PD-M). **19 citations collationnées mot à mot**, chaque folio relu sur
   l'image. **Aucun folio ne manque** dans cette numérisation (« trou au f. 462 » : artefact d'index
   corrigé le 2026-11-25, voir *Note de collation*).
 - **Réimpression de référence** : *Friedrich Wilhelm Joseph von Schellings sämmtliche Werke*, 1ʳᵉ
-  Abteilung, **Bd. 3** (« 1799. 1800 »), Stuttgart/Augsburg, J. G. Cotta, **1858** — numérisation
-  Internet Archive `11916770` (689 pages) ; pagination SW, celle qu'emploient la SEP et les
+  Abteilung, **Bd. 3** (« 1799. 1800 »), Stuttgart/Augsburg, J. G. Cotta, **1858** — [numérisation
+  Internet Archive `11916770`](https://archive.org/details/11916770) (689 pages) ; pagination SW, celle qu'emploient la SEP et les
   traductions. Réimpression/remaniement : *Sämmtliche Werke*, nach der Originalausgabe in neuer
   Anordnung hrsg. **M. Schröter**, 6 Hauptbde. + 6 Ergänzungsbde., München, 1927 ss.
-- **Sources de contexte et de postérité** : Stanford Encyclopedia of Philosophy, « Friedrich
-  Wilhelm Joseph von Schelling » (Andrew Bowie) — statut du *System*, citation SW I/3 p. 627,
+- **Sources de contexte et de postérité** : [Stanford Encyclopedia of Philosophy, « Friedrich
+  Wilhelm Joseph von Schelling »](https://plato.stanford.edu/entries/schelling/) (Andrew Bowie) — statut du *System*, citation SW I/3 p. 627,
   lignées de réception (Hegel, Schopenhauer, Nietzsche, Freud, Heidegger, Lacan) ;
-  Wikipédia germanophone, articles « System des transzendentalen Idealismus » (structure du volume,
+  [Wikipédia germanophone, article « System des transzendentalen Idealismus »](https://de.wikipedia.org/wiki/System_des_transzendentalen_Idealismus) (structure du volume,
   éditions Brandt/Müller 2000 et *Ausgewählte Schriften* I, 1985, p. 395–702) et
   « Friedrich Wilhelm Joseph Schelling » (apparatus des SW, 1856–1861 et Schröter 1927 ss.) —
   **sources secondaires d'orientation**, non utilisées pour les citations.
 - ⚠️ **Ce qui n'a pas été vérifié** : la pagination SW d'autres pages que le f. 475 ; l'existence et
   le contenu exact des éditions modernes (Brandt/Müller, Hamburg 2000 ; Suhrkamp) qui ne sont pas
   librement accessibles ; le folio du feuillet de *Druckfehler* ; les formules des feuillets
-  liminaires autres que la *Vorrede* (f. VI) ; toute datation d'un retrait éventuel du texte par
-  l'auteur.
+  liminaires autres que la *Vorrede* (f. VI) ; la liste exacte et la localisation des *Zusätze*
+  d'auteur de la réimpression 1858 (le *Vorwort* en atteste l'existence sans les détailler).
 
 ## Voir aussi
 

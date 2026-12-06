@@ -1,0 +1,11 @@
+# source : https://archive.org/details/11273739
+# imprimé : F. W. J. Schelling, Philosophische Untersuchungen über das Wesen der menschlichen Freiheit
+#           und die damit zusammenhängenden Gegenstände, 2e éd., 1834.
+# transcription : OCR Internet Archive corrigé sur l'image ; les repères @@PAGE@@ donnent la page imprimée,
+#           lue sur l'image (scan 59 = p. 58, scan 60 = p. 59).
+# usage : collation de la citation « le mal est la condition de la liberté » (formule reformulée ;
+#           le texte de 1809 ne porte pas cette phrase) — C_Philosophes/Schelling.md.
+
+@@PAGE 58@@
+Aber eben jene falsche Einheit zu erklären, bedarf es etwas Positives, welches sonach im Bösen nothwendig angenommen werden muß, aber so lange unerklärbar bleiben wird, als nicht eine Wurzel der Freiheit in dem unabhängigen Grunde der Natur erkannt ist.
+@@PAGE 59@@
