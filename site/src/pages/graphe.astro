@@ -272,7 +272,7 @@ import { CATEGORIES } from '../lib/vault';
       display: block;
     }
 
-    .gc-search-opt {
+    .gc-search-dropdown :global(.gc-search-opt) {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -282,13 +282,17 @@ import { CATEGORIES } from '../lib/vault';
       padding: 0.42rem 0.6rem;
       background: transparent;
       border: none;
+      border-left: 2px solid transparent;
       color: var(--text);
       font-size: 0.82rem;
       cursor: pointer;
     }
 
-    .gc-search-opt:hover {
+    .gc-search-dropdown :global(.gc-search-opt:hover),
+    .gc-search-dropdown :global(.gc-search-opt.active) {
       background: var(--bg-subtle);
+      border-left-color: var(--accent);
+      color: var(--accent);
     }
 
     .path-inputs {
@@ -1116,31 +1120,100 @@ import { CATEGORIES } from '../lib/vault';
         dropdown: HTMLElement,
         onPick: (node: RawNode) => void
       ) {
-        input.addEventListener('input', () => {
+        let currentMatches: RawNode[] = [];
+        let activeIdx = -1;
+
+        dropdown.setAttribute('role', 'listbox');
+
+        function setActive(nextIdx: number, shouldScroll: boolean) {
+          const btns = Array.from(dropdown.querySelectorAll<HTMLButtonElement>('.gc-search-opt'));
+          if (btns.length === 0) {
+            activeIdx = -1;
+            return;
+          }
+          const len = btns.length;
+          activeIdx = ((nextIdx % len) + len) % len;
+          btns.forEach((b, idx) => {
+            const isAct = idx === activeIdx;
+            b.classList.toggle('active', isAct);
+            b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+          });
+          if (shouldScroll) {
+            btns[activeIdx]?.scrollIntoView({ block: 'nearest' });
+          }
+        }
+
+        function pickMatch(m: RawNode) {
+          dropdown.classList.remove('open');
+          activeIdx = -1;
+          input.value = m.title;
+          onPick(m);
+        }
+
+        function renderMatches() {
           const q = norm(input.value.trim());
           if (!q) {
+            currentMatches = [];
+            activeIdx = -1;
             dropdown.classList.remove('open');
             return;
           }
-          const matches = rawNodes
+          currentMatches = rawNodes
             .filter((n) => norm(n.title).includes(q))
-            .sort((a, b) => b.degree - a.degree)
+            .sort((a, b) => {
+              const aStarts = norm(a.title).startsWith(q) ? 1 : 0;
+              const bStarts = norm(b.title).startsWith(q) ? 1 : 0;
+              return bStarts - aStarts || b.degree - a.degree;
+            })
             .slice(0, 10);
           dropdown.innerHTML = '';
-          for (const m of matches) {
+          currentMatches.forEach((m, idx) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'gc-search-opt';
+            btn.setAttribute('role', 'option');
+            btn.setAttribute('aria-selected', 'false');
             btn.innerHTML = `<span>${m.title}</span><span class="pill">${m.categoryLabel}</span>`;
-            btn.addEventListener('click', () => {
-              dropdown.classList.remove('open');
-              input.value = m.title;
-              onPick(m);
-            });
+            btn.addEventListener('mouseenter', () => setActive(idx, false));
+            btn.addEventListener('click', () => pickMatch(m));
             dropdown.appendChild(btn);
+          });
+          dropdown.classList.toggle('open', currentMatches.length > 0);
+          if (currentMatches.length > 0) {
+            dropdown.scrollTop = 0;
+            setActive(0, false);
+          } else {
+            activeIdx = -1;
           }
-          dropdown.classList.toggle('open', matches.length > 0);
+        }
+
+        input.addEventListener('input', renderMatches);
+
+        input.addEventListener('keydown', (e) => {
+          if (!dropdown.classList.contains('open') || currentMatches.length === 0) {
+            if (e.key === 'ArrowDown' && input.value.trim()) {
+              renderMatches();
+            }
+            return;
+          }
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setActive(activeIdx < 0 ? 0 : activeIdx + 1, true);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActive(activeIdx < 0 ? currentMatches.length - 1 : activeIdx - 1, true);
+          } else if (e.key === 'Enter') {
+            const picked = currentMatches[activeIdx >= 0 ? activeIdx : 0];
+            if (!picked) return;
+            e.preventDefault();
+            pickMatch(picked);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            dropdown.classList.remove('open');
+            activeIdx = -1;
+          }
         });
+
         document.addEventListener('click', (e) => {
           if (!input.contains(e.target as Node) && !dropdown.contains(e.target as Node)) {
             dropdown.classList.remove('open');

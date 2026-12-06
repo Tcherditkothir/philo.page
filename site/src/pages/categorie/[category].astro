@@ -75,14 +75,47 @@ const entries = vault.byCategory[categoryKey];
     </div>
   </div>
 
+  <style>
+    .cat-card.is-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+      transform: translateY(-2px);
+    }
+
+    .cat-card.is-active .card-title {
+      color: var(--accent);
+    }
+  </style>
+
   <script is:inline>
     (function () {
       const input = document.getElementById('cat-filter');
       const countEl = document.getElementById('cat-count');
       const cards = Array.from(document.querySelectorAll('.cat-card'));
+      let activeIdx = -1;
 
       function norm(s) {
         return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      }
+
+      function getVisibleCards() {
+        return cards.filter((c) => c.style.display !== 'none');
+      }
+
+      function setActive(nextIdx, shouldScroll) {
+        const visible = getVisibleCards();
+        cards.forEach((c) => c.classList.remove('is-active'));
+        if (visible.length === 0 || nextIdx < 0) {
+          activeIdx = -1;
+          return;
+        }
+        const len = visible.length;
+        activeIdx = ((nextIdx % len) + len) % len;
+        const el = visible[activeIdx];
+        el.classList.add('is-active');
+        if (shouldScroll) {
+          el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
       }
 
       input?.addEventListener('input', () => {
@@ -95,6 +128,32 @@ const entries = vault.byCategory[categoryKey];
           if (show) visible++;
         }
         if (countEl) countEl.textContent = `${visible} affichée${visible > 1 ? 's' : ''}`;
+        setActive(q && visible > 0 ? 0 : -1, false);
+      });
+
+      input?.addEventListener('keydown', (e) => {
+        const visible = getVisibleCards();
+        if (visible.length === 0) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setActive(activeIdx < 0 ? 0 : activeIdx + 1, true);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setActive(activeIdx < 0 ? visible.length - 1 : activeIdx - 1, true);
+        } else if (e.key === 'Enter' && activeIdx >= 0) {
+          const target = visible[activeIdx];
+          const href = target?.getAttribute('href');
+          if (!href) return;
+          e.preventDefault();
+          if (e.metaKey || e.ctrlKey) {
+            window.open(href, '_blank', 'noopener');
+          } else {
+            window.location.href = href;
+          }
+        } else if (e.key === 'Escape') {
+          setActive(-1, false);
+        }
       });
     })();
   </script>
