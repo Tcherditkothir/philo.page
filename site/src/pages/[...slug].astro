@@ -175,6 +175,48 @@ const graphFocusUrl = `/graphe/?focus=${encodeURIComponent(entry.slug)}`;
         </div>
       </header>
 
+      {(entry.infobox.length > 0 || entry.toc.length > 0) && (
+        <details class="article-mobile-drawer">
+          <summary>
+            <span>
+              {entry.infobox.length > 0 && entry.toc.length > 0
+                ? `Repères & Sommaire (${entry.toc.length})`
+                : entry.infobox.length > 0
+                ? 'Repères'
+                : `Sommaire (${entry.toc.length})`}
+            </span>
+          </summary>
+          <div class="article-mobile-drawer-body">
+            {entry.infobox.length > 0 && (
+              <div>
+                <h2 class="panel-title">Repères</h2>
+                <dl class="infobox-list">
+                  {entry.infobox.map((row) => (
+                    <div class="infobox-row">
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+
+            {entry.toc.length > 0 && (
+              <div>
+                <h2 class="panel-title">Sommaire</h2>
+                <ul class="toc-list">
+                  {entry.toc.map((item) => (
+                    <li class={item.depth === 3 ? 'toc-depth-3' : ''}>
+                      <a href={`#${item.id}`}>{item.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </details>
+      )}
+
       {entry.chapeau && (
         <p class="article-chapeau" set:html={entry.chapeau} />
       )}

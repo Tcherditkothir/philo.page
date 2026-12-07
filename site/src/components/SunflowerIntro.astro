@@ -54,13 +54,18 @@ const { totalEntries, totalLinks, philosophersCount, worksCount } = Astro.props;
         type="button"
         class="intro-search-trigger"
         id="intro-search-trigger"
-        aria-label="Rechercher dans le corpus (Cmd + K)"
+        aria-label="Rechercher dans le corpus"
       >
         <span class="intro-search-left">
           <span class="intro-search-icon" aria-hidden="true">⌕</span>
           <span class="intro-search-placeholder">Rechercher un penseur, une œuvre, un concept…</span>
         </span>
-        <kbd class="intro-search-kbd">Cmd + K</kbd>
+        <kbd
+          class="intro-search-kbd"
+          data-kbd-shortcut
+          data-kbd-mac="Cmd + K"
+          data-kbd-win="Ctrl + K"
+        >Cmd + K</kbd>
       </button>
     </div>
 
@@ -76,7 +81,10 @@ const { totalEntries, totalLinks, philosophersCount, worksCount } = Astro.props;
           <button type="button" class="wf-item" data-intro-action="search">
             <span class="wf-icon" aria-hidden="true">⌕</span>
             <span class="wf-body">
-              <strong>Recherche instantanée <kbd>⌘K</kbd></strong>
+              <strong>
+                Recherche instantanée
+                <kbd data-kbd-shortcut data-kbd-mac="⌘K" data-kbd-win="Ctrl+K">⌘K</kbd>
+              </strong>
               <span>Accédez à tout penseur, œuvre ou concept en une frappe.</span>
             </span>
           </button>
@@ -567,9 +575,128 @@ const { totalEntries, totalLinks, philosophersCount, worksCount } = Astro.props;
   }
 
   @media (max-width: 640px) {
+    .intro-beat {
+      padding: 4.1rem 0.85rem 3.8rem;
+    }
+
+    .intro-beat-1 {
+      padding-top: clamp(4.2rem, 9svh, 6rem);
+    }
+
+    .intro-emblem {
+      margin-bottom: 0.75rem;
+      font-size: 0.78rem;
+    }
+
+    .intro-title {
+      font-size: clamp(1.95rem, 8.6vw, 2.55rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .intro-subtitle {
+      font-size: 0.92rem;
+      line-height: 1.48;
+    }
+
+    .intro-scroll-cue {
+      margin-top: clamp(0.85rem, 2.5svh, 1.4rem);
+    }
+
+    .cue-line {
+      height: 28px;
+    }
+
+    .intro-search-trigger {
+      margin-top: clamp(0.85rem, 2.8svh, 1.5rem);
+      padding: 0.68rem 1rem;
+    }
+
+    .intro-search-placeholder {
+      font-size: 0.86rem;
+    }
+
+    .welcome-card {
+      padding: 1rem 0.95rem;
+      border-radius: 16px;
+      max-height: calc(100svh - 8.2rem);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .welcome-head {
+      margin-bottom: 0.75rem;
+    }
+
+    .welcome-eyebrow {
+      font-size: 0.68rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .welcome-title {
+      font-size: 1.2rem;
+      line-height: 1.22;
+    }
+
     .welcome-features {
       grid-template-columns: 1fr;
-      gap: 0.55rem;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .wf-item {
+      padding: 0.6rem 0.72rem;
+      gap: 0.6rem;
+      border-radius: 10px;
+    }
+
+    .wf-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.88rem;
+      border-radius: 7px;
+    }
+
+    .wf-body strong {
+      font-size: 0.84rem;
+    }
+
+    .wf-body span {
+      font-size: 0.76rem;
+      line-height: 1.35;
+    }
+
+    .welcome-actions {
+      gap: 0.5rem;
+    }
+
+    .intro-btn-primary,
+    .intro-btn-ghost {
+      font-size: 0.82rem;
+      padding: 0.55rem 0.95rem;
+    }
+
+    .intro-hud {
+      bottom: max(0.85rem, env(safe-area-inset-bottom));
+      padding: 0 0.9rem;
+    }
+  }
+
+  @media (max-height: 680px) {
+    .intro-beat-1 {
+      padding-top: 4rem;
+    }
+
+    .intro-scroll-cue {
+      margin-top: 0.75rem;
+    }
+
+    .cue-line {
+      height: 24px;
+    }
+
+    .intro-search-trigger {
+      margin-top: 0.75rem;
     }
   }
 
@@ -1009,11 +1136,22 @@ const { totalEntries, totalLinks, philosophersCount, worksCount } = Astro.props;
       window.scrollTo({ top: midTarget, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
 
-    searchTrigger?.addEventListener('click', () => {
-      if (window.__openPhiloSearch) {
-        window.__openPhiloSearch('');
-      }
-    });
+    if (searchTrigger) {
+      const os = document.documentElement.getAttribute('data-os') || 'other';
+      searchTrigger.setAttribute(
+        'aria-label',
+        os === 'mobile'
+          ? 'Rechercher dans le corpus'
+          : os === 'mac'
+          ? 'Rechercher dans le corpus (Cmd + K)'
+          : 'Rechercher dans le corpus (Ctrl + K)'
+      );
+      searchTrigger.addEventListener('click', () => {
+        if (window.__openPhiloSearch) {
+          window.__openPhiloSearch('');
+        }
+      });
+    }
 
     startTourBtn?.addEventListener('click', () => {
       scrollToLanding(() => {

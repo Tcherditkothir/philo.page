@@ -177,10 +177,32 @@ const { totalEntries, totalLinks } = Astro.props;
 
   @media (max-width: 560px) {
     .onboarding-toast {
-      left: 0.85rem;
-      right: 0.85rem;
-      bottom: 0.85rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
       max-width: none;
+      flex-wrap: wrap;
+      padding: 0.72rem 0.85rem;
+      gap: 0.55rem 0.7rem;
+    }
+
+    .toast-text {
+      flex: 1 1 180px;
+    }
+
+    .toast-actions {
+      margin-left: auto;
+    }
+
+    .tour-popover {
+      padding: 0.95rem 1rem 0.9rem;
+      max-height: calc(100dvh - 1.5rem);
+      overflow-y: auto;
+    }
+
+    .tour-footer {
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
   }
 
@@ -424,12 +446,26 @@ const { totalEntries, totalLinks } = Astro.props;
 
     if (!layer || !spotlight || !popover) return;
 
+    const os = document.documentElement.getAttribute('data-os') || 'other';
+    const searchTitle =
+      os === 'mobile'
+        ? 'Recherche instantanée'
+        : os === 'mac'
+        ? 'Recherche instantanée (Cmd+K)'
+        : 'Recherche instantanée (Ctrl+K)';
+    const searchBody =
+      os === 'mobile'
+        ? `Interrogez instantanément les ${totalEntries} fiches du corpus — par nom de penseur, titre d’œuvre ou concept.`
+        : os === 'mac'
+        ? `Interrogez instantanément les ${totalEntries} fiches du corpus — par nom de penseur, titre d’œuvre ou concept. Accessible à tout moment via Cmd+K (⌘K).`
+        : `Interrogez instantanément les ${totalEntries} fiches du corpus — par nom de penseur, titre d’œuvre ou concept. Accessible à tout moment via Ctrl+K.`;
+
     const steps = [
       {
         selector: '#hero-search-input',
         fallbackSelector: '#open-search',
-        title: 'Recherche instantanée (⌘K)',
-        body: `Interrogez instantanément les ${totalEntries} fiches du corpus — par nom de penseur, titre d’œuvre ou concept. Accessible à tout moment via ⌘K (ou Ctrl+K).`,
+        title: searchTitle,
+        body: searchBody,
         action: { type: 'search', label: 'Essayer la recherche ⌕' },
       },
       {
@@ -439,7 +475,7 @@ const { totalEntries, totalLinks } = Astro.props;
       },
       {
         selector: '.nav-links a[href="/graphe/"]',
-        fallbackSelector: '.site-header',
+        fallbackSelector: '#mobile-menu-toggle',
         title: 'Cartographie WebGL & plus court chemin',
         body: `Visualisez les ${totalLinks.toLocaleString('fr-FR')} liens du réseau en ForceAtlas2, basculez en vue Chronologie ou Familles, et tracez le plus court chemin entre deux philosophes (ex. Platon → Deleuze).`,
         action: { type: 'link', href: '/graphe/', label: 'Ouvrir le Graphe →' },

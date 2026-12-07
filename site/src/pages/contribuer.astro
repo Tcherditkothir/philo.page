@@ -1332,7 +1332,7 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
   /* Starter profiles — matching global .card rhythm */
   .starter-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: 0.9rem;
   }
 
@@ -1777,7 +1777,7 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
 
   .method-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 1rem;
     margin: 1rem 0 1.75rem;
   }
@@ -1819,7 +1819,7 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
 
   .api-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
     gap: 0.75rem;
     margin-top: 0.85rem;
     font-family: var(--font-sans);
@@ -1873,14 +1873,46 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
   }
 
   @media (max-width: 640px) {
+    .contrib-lead {
+      font-size: 0.95rem;
+    }
+
+    .mode-tabs {
+      flex-direction: column;
+    }
+
+    .mode-tab {
+      width: 100%;
+      justify-content: space-between;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.86rem;
+    }
+
     .composer-panel,
     .prompt-studio {
-      padding: 1.1rem;
+      padding: 1.05rem;
+    }
+
+    .field-group input,
+    .field-group textarea,
+    .target-input-group input {
+      font-size: 16px;
+    }
+
+    .btn-accent {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .bridge-btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
     }
 
     .prompt-pre {
       font-size: 0.75rem;
-      max-height: 360px;
+      max-height: 340px;
     }
   }
 </style>

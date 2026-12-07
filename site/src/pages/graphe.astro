@@ -9,12 +9,18 @@ import { CATEGORIES } from '../lib/vault';
   activeNav="graphe"
 >
   <div class="graph-workspace">
+    <div class="gc-backdrop" id="gc-backdrop" aria-hidden="true"></div>
     <!-- Left Controls Panel -->
-    <aside class="graph-controls" aria-label="Contrôles du graphe">
+    <aside class="graph-controls" id="graph-controls" aria-label="Contrôles du graphe">
       <div class="gc-section">
         <div class="gc-head">
           <h1 class="gc-title">Cartographie</h1>
-          <span class="pill" id="graph-counter">Chargement…</span>
+          <div style="display: flex; align-items: center; gap: 0.4rem;">
+            <span class="pill" id="graph-counter">Chargement…</span>
+            <button type="button" class="gc-close-btn" id="gc-close-btn" aria-label="Fermer les filtres">
+              ✕
+            </button>
+          </div>
         </div>
 
         <div class="gc-search-wrap">
@@ -128,6 +134,9 @@ import { CATEGORIES } from '../lib/vault';
 
       <!-- Floating Camera Controls -->
       <div class="graph-toolbar" aria-label="Outils de caméra">
+        <button type="button" class="btn-mobile-controls" id="btn-toggle-controls" aria-expanded="false" aria-controls="graph-controls">
+          ⚙ Filtres
+        </button>
         <button type="button" id="btn-zoom-in" title="Zoomer">+</button>
         <button type="button" id="btn-zoom-out" title="Dézoomer">−</button>
         <button type="button" id="btn-fit" title="Recadrer">Recadrer</button>
@@ -169,18 +178,122 @@ import { CATEGORIES } from '../lib/vault';
       display: grid;
       grid-template-columns: 300px minmax(0, 1fr);
       height: calc(100vh - 57px);
+      height: calc(100dvh - 57px);
       overflow: hidden;
+      position: relative;
+    }
+
+    .gc-backdrop {
+      display: none;
+    }
+
+    .gc-close-btn,
+    .btn-mobile-controls {
+      display: none;
     }
 
     @media (max-width: 900px) {
       .graph-workspace {
         grid-template-columns: 1fr;
-        grid-template-rows: 46vh 1fr;
+        grid-template-rows: 1fr;
+        height: calc(100dvh - 53px);
       }
+
+      .gc-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(15, 14, 12, 0.45);
+        backdrop-filter: blur(2px);
+      }
+
+      .gc-backdrop.open {
+        display: block;
+      }
+
       .graph-controls {
-        order: 2;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        max-height: 78dvh;
         border-right: none !important;
-        border-top: 1px solid var(--border);
+        border-top: 1px solid var(--border-strong);
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -12px 36px rgba(15, 12, 8, 0.28);
+        padding-bottom: max(1.1rem, env(safe-area-inset-bottom)) !important;
+        transform: translateY(105%);
+        visibility: hidden;
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
+      }
+
+      .graph-controls.open {
+        transform: translateY(0);
+        visibility: visible;
+      }
+
+      .gc-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg-subtle);
+        color: var(--text);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .btn-mobile-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: var(--accent) !important;
+        color: #fff !important;
+        border-color: var(--accent) !important;
+      }
+
+      .gc-search-wrap input {
+        font-size: 16px;
+      }
+
+      .chrono-banner {
+        top: 0.5rem;
+        left: 0.5rem;
+        right: 0.5rem;
+        grid-template-columns: repeat(7, minmax(68px, 1fr));
+        overflow-x: auto;
+        font-size: 0.65rem;
+        padding: 0.3rem 0.35rem;
+        pointer-events: auto;
+      }
+
+      .graph-toolbar {
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
+        left: 0.65rem;
+        right: 0.65rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      .graph-toolbar button {
+        font-size: 0.78rem;
+        padding: 0.36rem 0.55rem;
+      }
+
+      .graph-inspector {
+        top: auto;
+        right: 0.65rem;
+        left: 0.65rem;
+        bottom: max(0.65rem, env(safe-area-inset-bottom));
+        width: auto;
+        max-height: 54dvh;
+        z-index: 25;
+        padding: 0.85rem 0.95rem;
       }
     }
 
@@ -1221,6 +1334,18 @@ import { CATEGORIES } from '../lib/vault';
         });
       }
 
+      // Mobile controls drawer toggle
+      const controlsPanel = document.getElementById('graph-controls');
+      const controlsBackdrop = document.getElementById('gc-backdrop');
+      const toggleControlsBtn = document.getElementById('btn-toggle-controls');
+      const closeControlsBtn = document.getElementById('gc-close-btn');
+
+      function setControlsDrawer(open: boolean) {
+        controlsPanel?.classList.toggle('open', open);
+        controlsBackdrop?.classList.toggle('open', open);
+        toggleControlsBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
       bindAutocomplete(
         document.getElementById('graph-search') as HTMLInputElement,
         document.getElementById('graph-search-dropdown')!,
@@ -1229,6 +1354,7 @@ import { CATEGORIES } from '../lib/vault';
           const cb = document.querySelector(`#cat-checks input[value="${m.category}"]`) as HTMLInputElement | null;
           if (cb) cb.checked = true;
           focusNode(m.id, true);
+          if (window.innerWidth <= 900) setControlsDrawer(false);
         }
       );
 
@@ -1247,7 +1373,8 @@ import { CATEGORIES } from '../lib/vault';
         const raw = graph.getNodeAttribute(selectedNodeId, 'raw') as RawNode;
         pathFromId = raw.id;
         pathFromInput.value = raw.title;
-        pathToInput.focus();
+        if (window.innerWidth <= 900) setControlsDrawer(true);
+        setTimeout(() => pathToInput.focus(), 80);
       });
 
       // Sigma mouse events
@@ -1375,6 +1502,13 @@ import { CATEGORIES } from '../lib/vault';
         updateCounter();
         renderer.refresh();
       });
+
+      toggleControlsBtn?.addEventListener('click', () => {
+        const isOpen = controlsPanel?.classList.contains('open') ?? false;
+        setControlsDrawer(!isOpen);
+      });
+      closeControlsBtn?.addEventListener('click', () => setControlsDrawer(false));
+      controlsBackdrop?.addEventListener('click', () => setControlsDrawer(false));
 
       document.getElementById('gi-close')?.addEventListener('click', () => focusNode(null, false));
       document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
