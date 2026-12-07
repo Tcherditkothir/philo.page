@@ -1,7 +1,6 @@
 # [Titre de l'œuvre]
 
-> **Note d'œuvre** — synthèse d'un texte fondateur : contexte, thèse, concepts, postérité.
-> Les fiches des penseurs vivent dans `C_Philosophes/`, les synthèses de périodes dans `01`→`07`, les concepts dans `E_Concepts/` : pas de duplication, seulement des liens.
+Auteur : [[C_Philosophes/<Auteur>|<Auteur>]]
 
 ## Contexte et question
 

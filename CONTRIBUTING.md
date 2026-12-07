@@ -36,6 +36,7 @@ Chaque PR est vérifiée automatiquement par `.github/workflows/quality.yml` sur
   - [`E_Concepts/_TEMPLATE.md`](./E_Concepts/_TEMPLATE.md) (concept)
 - **Sources obligatoires** : une section `## Sources` avec au moins **2 URLs HTTPS** valides (testées en HTTP en CI), dont **≥ 1 source de référence autoritaire** (Perseus, SEP, IEP, Internet Archive, Gallica, Wikisource, Remacle, Britannica, Persée, Cairn, BnF, Wikidata, DOI, PhilPapers). **Wikipedia seule ne suffit pas.**
 - **Maillage minimal** : au moins **3 liens internes** `[[...]]` dont **≥ 1 hub** (période, discipline, concept ou tradition).
+- **Écriture propre pour le lecteur public** : toujours donner un libellé humain aux liens (`[[C_Philosophes/Platon|Platon]]`, jamais `[../C_Philosophes/Platon.md]`) et ne jamais ajouter de notes de cuisine interne du coffre (« pas de duplication », « vivent dans `C_Philosophes/` », checklists `## À compléter`). Les dossiers préfixés (`C_Philosophes/`, `01_Antiquite/`, etc.) restent internes à Obsidian/GitHub ; [philo.page](https://philo.page) génère automatiquement des URLs propres (`/penseurs/platon/`, `/oeuvres/…`, `/concepts/…`, `/periodes/…`).
 - **Discipline des citations** : chaque bloc `>` porte un locus précis (`Bekker`, `Stephanus`, `livre/chapitre/§/p./fr.`) ou un statut explicite (`attesté`, `collationné`, `attribué`, `paraphrase`).
 - **Pied de vérification daté** : `*Fact-check : AAAA-MM-JJ — vérifié : … ; reste à vérifier : …*`.
 

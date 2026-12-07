@@ -18,34 +18,36 @@ const featured = [
     .slice(0, 4),
 ];
 
+const resolveUrl = (vaultSlug: string) => vault.bySlug.get(vaultSlug)?.url || `/${vaultSlug}/`;
+
 const parcours = [
   {
     title: '1. Antiquité grecque & romaine',
     desc: 'De l’Académie d’Athènes au stoïcisme impérial : Platon, Aristote, Épictète, Sénèque et Marc Aurèle.',
     links: [
-      { label: 'Période : Antiquité', url: '/01_Antiquite/periode/' },
-      { label: 'Platon', url: '/C_Philosophes/Platon/' },
-      { label: 'Aristote', url: '/C_Philosophes/Aristote/' },
-      { label: 'Épictète', url: '/C_Philosophes/Epictete/' },
+      { label: 'Période : Antiquité', url: resolveUrl('01_Antiquite/periode') },
+      { label: 'Platon', url: resolveUrl('C_Philosophes/Platon') },
+      { label: 'Aristote', url: resolveUrl('C_Philosophes/Aristote') },
+      { label: 'Épictète', url: resolveUrl('C_Philosophes/Epictete') },
     ],
   },
   {
     title: '2. Esthétique & Art',
     desc: 'De la beauté sensible au jugement de goût et à l’œuvre d’art comme lieu de vérité.',
     links: [
-      { label: 'Beauté / Esthétique', url: '/E_Concepts/Beaute_Esthetique/Beaute_Esthetique/' },
-      { label: 'Critique de la faculté de juger (Kant)', url: '/D_Oeuvres/Critique_Jugement_Kant/Critique_Jugement_Kant/' },
-      { label: 'Système de l’idéalisme transcendantal (Schelling)', url: '/D_Oeuvres/System_des_transzendentalen_Idealismus_Schelling/System_des_transzendentalen_Idealismus_Schelling/' },
+      { label: 'Beauté / Esthétique', url: resolveUrl('E_Concepts/Beaute_Esthetique/Beaute_Esthetique') },
+      { label: 'Critique de la faculté de juger (Kant)', url: resolveUrl('D_Oeuvres/Critique_Jugement_Kant/Critique_Jugement_Kant') },
+      { label: 'Système de l’idéalisme transcendantal (Schelling)', url: resolveUrl('D_Oeuvres/System_des_transzendentalen_Idealismus_Schelling/System_des_transzendentalen_Idealismus_Schelling') },
     ],
   },
   {
     title: '3. Éthique, Justice & Politique',
     desc: 'Vertu, devoir, souveraineté et organisation de la cité juste.',
     links: [
-      { label: 'Discipline : Éthique', url: '/B_Disciplines/Ethique/Ethique/' },
-      { label: 'Justice', url: '/E_Concepts/Justice/Justice/' },
-      { label: 'La République (Platon)', url: '/D_Oeuvres/Republique_Platon/Republique_Platon/' },
-      { label: 'Les Six Livres de la République (Bodin)', url: '/D_Oeuvres/Jean_Bodin/Jean_Bodin/' },
+      { label: 'Discipline : Éthique', url: resolveUrl('B_Disciplines/Ethique/Ethique') },
+      { label: 'Justice', url: resolveUrl('E_Concepts/Justice/Justice') },
+      { label: 'La République (Platon)', url: resolveUrl('D_Oeuvres/Republique_Platon/Republique_Platon') },
+      { label: 'Les Six Livres de la République (Bodin)', url: resolveUrl('D_Oeuvres/Jean_Bodin/Jean_Bodin') },
     ],
   },
 ];
@@ -157,17 +159,16 @@ const parcours = [
 
     <section class="callout-banner">
       <h2 style="font-family: var(--font-serif); margin: 0 0 0.4rem; font-size: 1.3rem;">
-        Contribuer &amp; accueillir des IA vérifiables
+        Participer à l’encyclopédie
       </h2>
       <p style="margin: 0 0 0.85rem; color: var(--text-muted); max-width: 780px;">
-        <strong>philo.page</strong> utilise GitHub comme base de données. Chaque ajout — humain ou
-        proposé par une intelligence artificielle externe — passe par une Pull Request et la porte
-        de qualité (<code>quality_gate.py</code>) avant toute mise en ligne : sources primaires
-        exigées, zéro lien cassé, bidirectionnalité vérifiée.
+        Une coquille repérée, un penseur manquant, une source à partager ? Nul besoin de savoir
+        coder pour proposer une amélioration. Et si vous utilisez un agent IA ou GitHub, un mode
+        avancé avec prompts prêts à l’emploi vous attend aussi.
       </p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.92rem; font-weight: 500;">
-        <a href="/contribuer/">Lire le protocole de contribution →</a>
-        <a href="/api/needs.json">Voir les chantiers ouverts (JSON) →</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.15rem; font-size: 0.92rem; font-weight: 500;">
+        <a href="/contribuer/">Proposer une contribution →</a>
+        <a href="/contribuer/#mode-ia">Mode avancé &amp; agents IA →</a>
       </div>
     </section>
     </div>

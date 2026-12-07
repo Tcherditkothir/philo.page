@@ -58,7 +58,7 @@
 - `F_Auteurs_Contemporains/` — Penseurs contemporains
 - `.collation/` — Textes primaires versionnés et manifeste [`SOURCES.json`](./.collation/SOURCES.json) permettant de prouver les citations collationnées hors ligne
 - `scripts/` — Porte de qualité, vérification des liens, citations, schéma, sources, collation et index
-- `site/` — Site web statique Astro générant [philo.page](https://philo.page)
+- `site/` — Site web statique Astro générant [philo.page](https://philo.page) : les préfixes de dossiers (`01_`–`07_`, `A_`–`F_`) servent au tri dans Obsidian, tandis que le site publie automatiquement des URLs propres (`/penseurs/…`, `/oeuvres/…`, `/concepts/…`, `/disciplines/…`, `/traditions/…`, `/periodes/…`, `/contemporains/…`) avec redirection des anciens chemins.
 
 ---
 

@@ -1,7 +1,5 @@
 # [Nom du concept] (concept)
 
-> **Note de concept** — définition rigoureuse, généalogie, tensions doctrinales et figures clés.
-
 ## Le concept
 
 [Définition claire du concept, origine étymologique ou philosophique si pertinente, problème qu'il permet de formuler. 3–6 phrases.]

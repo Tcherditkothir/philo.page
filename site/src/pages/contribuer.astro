@@ -4,6 +4,26 @@ import { GITHUB_REPO_URL, getVault } from '../lib/vault';
 
 const vault = getVault();
 
+// Real entries that could use a helping hand (shortest thinker profiles)
+const thinkers = [
+  ...vault.byCategory.philosophes,
+  ...vault.byCategory.contemporains,
+];
+
+const starterProfiles = thinkers
+  .slice()
+  .sort((a, b) => a.lineCount - b.lineCount || b.backlinkSlugs.length - a.backlinkSlugs.length)
+  .slice(0, 6);
+
+const SIMPLE_AI_PROMPT = `Je souhaite améliorer une fiche sur l'encyclopédie philosophique ouverte philo.page.
+Sujet : [indiquez ici le penseur, l'œuvre ou le concept]
+
+Aide-moi à rédiger un ajout clair, rigoureux et en français :
+1. Appuie-toi uniquement sur des sources fiables et vérifiables (Stanford Encyclopedia of Philosophy, Britannica, Gallica, Perseus, Internet Archive, Wikisource relu, éditions publiées) — pas uniquement Wikipédia.
+2. Pour chaque citation, donne le texte exact et la référence précise (œuvre, chapitre ou page). Si tu n'es pas certain d'une citation mot à mot, ne l'invente pas : propose une reformulation ou signale qu'elle reste à vérifier.
+3. Si deux dates ou interprétations existent, mentionne les deux sans trancher arbitrairement.
+4. Termine par la liste des liens HTTPS des sources consultées.`;
+
 const DEFAULT_PROMPT = `Tu es un agent contributeur pour le coffre philosophique open-source philo.page.
 Dépôt GitHub : ${GITHUB_REPO_URL}
 Site public : https://philo.page
@@ -37,7 +57,8 @@ Règle d'or — sourcer ou se taire :
 
 Format et maillage du coffre :
 - Suis la structure de C_Philosophes/_TEMPLATE.md (modèles de référence : C_Philosophes/Platon.md et C_Philosophes/Aristote.md).
-- Utilise le format strict [[Dossier/Fiche|Libellé]] en respectant la CASSE EXACTE des chemins (sensible sur Linux/CI).
+- Utilise le format strict [[Dossier/Fiche|Libellé]] en respectant la CASSE EXACTE des chemins (sensible sur Linux/CI), toujours avec un libellé humain (jamais [../C_Philosophes/Platon.md]).
+- N'insère JAMAIS de note de cuisine interne dans le texte public (pas de « Note d'œuvre », « Note de concept », « Les fiches vivent dans C_Philosophes/ », « pas de duplication » ni de checklist « ## À compléter »). Les préfixes de dossiers restent internes au coffre Obsidian ; philo.page publie des URLs propres (/penseurs/..., /oeuvres/..., /concepts/...).
 - Bidirectionnalité obligatoire des hubs : si tu ajoutes un lien depuis un hub (D_Oeuvres, E_Concepts, B_Disciplines, périodes 01_..07_) vers un penseur, pose le lien retour dans la fiche du penseur.
 - Inclure obligatoirement une section ## Sources avec au moins 2 URLs HTTPS vérifiables dont >= 1 source autoritaire (Perseus, SEP, IEP, Internet Archive, Gallica, Wikisource, Remacle, Britannica, Persée, Cairn…). Wikipedia seule est refusée.
 - Termine la fiche par un pied de vérification daté :
@@ -85,41 +106,331 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
 ---
 
 <BaseLayout
-  title="Contribuer (Humains & IA)"
-  description="Prompt prêt à copier pour contribuer avec un agent IA et protocole vérifiable de philo.page via GitHub."
+  title="Contribuer"
+  description="Proposer une correction, suggérer un philosophe ou enrichir philo.page — simplement sans coder ou avec un agent IA."
   activeNav="contribuer"
 >
   <div class="container contrib-page">
-    <article class="article-main">
-      <nav class="breadcrumb">
-        <a href="/">Accueil</a>
-        <span>/</span>
-        <span>Contribuer</span>
-      </nav>
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a>
+      <span>/</span>
+      <span>Contribuer</span>
+    </nav>
 
-      <header class="article-header">
-        <div class="contrib-eyebrow">
-          <span class="contrib-badge">Protocole ouvert · Humains &amp; Agents IA</span>
-          <span class="contrib-meta">{vault.stats.totalEntries} fiches · 8 garde-fous CI</span>
+    <header class="contrib-header">
+      <div class="contrib-eyebrow">
+        <span class="contrib-badge">Encyclopédie ouverte · Humains &amp; IA</span>
+        <span class="contrib-meta">{vault.stats.totalEntries} fiches · relu avant publication</span>
+      </div>
+      <h1>Contribuer à philo.page</h1>
+      <p class="contrib-lead">
+        Pas besoin de savoir coder pour participer. Une coquille repérée, une citation à préciser,
+        un penseur manquant ou un coup de pouce avec une IA : chaque apport sourcé fait grandir le
+        corpus.
+      </p>
+
+      <div class="mode-tabs" role="tablist" aria-label="Choisir votre mode de contribution">
+        <button
+          type="button"
+          role="tab"
+          id="tab-simple"
+          class="mode-tab active"
+          aria-selected="true"
+          aria-controls="panel-simple"
+          data-audience="simple"
+        >
+          <span>Pour tout le monde</span>
+          <span class="mode-tab-sub">Sans code</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-tech"
+          class="mode-tab"
+          aria-selected="false"
+          aria-controls="panel-tech"
+          data-audience="tech"
+        >
+          <span>Mode avancé &amp; IA</span>
+          <span class="mode-tab-sub">Agents · GitHub · API</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- PANNEAU 1 : POUR TOUT LE MONDE (SIMPLE, ÉDITORIAL, SANS CODE)    -->
+    <!-- ================================================================ -->
+    <div id="panel-simple" role="tabpanel" aria-labelledby="tab-simple" class="audience-panel">
+      <section class="contrib-block" aria-labelledby="ways-title">
+        <div class="block-head">
+          <h2 id="ways-title">Trois façons simples d’aider</h2>
+          <p>Choisissez un point d’entrée : impossible de casser quoi que ce soit, tout est relu avant mise en ligne.</p>
         </div>
-        <h1>Contribuer à philo.page (Humains &amp; IA)</h1>
-        <p style="margin: 0; color: var(--text-muted);">
-          Un sas de contribution ouvert mais exigeant : rien n’est publié sans source vérifiable et
-          sans passage au vert de la porte de qualité.
-        </p>
-      </header>
+
+        <div class="way-grid">
+          <button type="button" class="way-card is-selected" data-preset="erreur">
+            <div class="way-top">
+              <span class="way-kicker">01 · Correction</span>
+              <span class="way-time">~ 1 min</span>
+            </div>
+            <h3>Signaler une erreur</h3>
+            <p>
+              Une date incertaine, une faute de frappe, une citation imprécise ou un lien mort ?
+              Indiquez-nous la fiche en deux phrases.
+            </p>
+            <span class="way-cta">Sélectionner →</span>
+          </button>
+
+          <button type="button" class="way-card" data-preset="idee">
+            <div class="way-top">
+              <span class="way-kicker">02 · Suggestion</span>
+              <span class="way-time">~ 2 min</span>
+            </div>
+            <h3>Proposer un sujet</h3>
+            <p>
+              Un philosophe absent, une œuvre majeure, un concept ou une tradition à développer ?
+              Suggérez-le pour les prochains ajouts.
+            </p>
+            <span class="way-cta">Sélectionner →</span>
+          </button>
+
+          <button type="button" class="way-card" data-preset="source">
+            <div class="way-top">
+              <span class="way-kicker">03 · Source</span>
+              <span class="way-time">~ 3 min</span>
+            </div>
+            <h3>Partager une source</h3>
+            <p>
+              Vous connaissez une bonne édition, une référence précise ou un ajout sourcé pour
+              compléter une fiche existante ?
+            </p>
+            <span class="way-cta">Sélectionner →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Formulaire guidé -->
+      <section class="composer-panel" id="suggestion-composer" aria-labelledby="composer-title">
+        <div class="composer-head">
+          <div class="contrib-eyebrow" style="margin-bottom: 0.45rem;">
+            <span class="contrib-badge">Sans coder</span>
+            <span class="contrib-meta">Message pré-rempli en 1 clic</span>
+          </div>
+          <h2 id="composer-title">Envoyer une proposition en 30 secondes</h2>
+          <p class="composer-sub">
+            Remplissez ces quelques champs : le bouton ouvre un message déjà mis en forme sur
+            GitHub, qu’il vous suffit de valider.
+          </p>
+        </div>
+
+        <form id="simple-contrib-form" class="composer-form">
+          <div class="kind-pills" role="radiogroup" aria-label="Type de proposition">
+            <label class="kind-chip">
+              <input type="radio" name="kind" value="erreur" checked />
+              <span>Corriger une erreur</span>
+            </label>
+            <label class="kind-chip">
+              <input type="radio" name="kind" value="idee" />
+              <span>Proposer un sujet</span>
+            </label>
+            <label class="kind-chip">
+              <input type="radio" name="kind" value="source" />
+              <span>Enrichir avec une source</span>
+            </label>
+          </div>
+
+          <div class="composer-grid">
+            <div class="field-group">
+              <label for="simple-subject">Fiche ou sujet concerné</label>
+              <input
+                type="text"
+                id="simple-subject"
+                placeholder="ex. Platon, Simone Weil, L’Éthique de Spinoza…"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="simple-source">
+                Source <span class="field-opt">(lien, livre ou édition)</span>
+              </label>
+              <input
+                type="text"
+                id="simple-source"
+                placeholder="ex. https://plato.stanford.edu/… ou GF Flammarion, p. 42"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group field-full">
+              <label for="simple-details">Ce que vous proposez</label>
+              <textarea
+                id="simple-details"
+                rows="4"
+                placeholder="Décrivez simplement la correction, la citation ou l’idée à ajouter…"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="composer-footer">
+            <button type="submit" class="btn-accent">
+              <span>Ouvrir ma proposition sur GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <p class="composer-note">
+              Ouvre GitHub dans un nouvel onglet (un compte gratuit suffit). Votre proposition est
+              relue par un humain avant publication.
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Fiches réelles à enrichir -->
+      <section class="contrib-block" aria-labelledby="starters-title">
+        <div class="block-head">
+          <h2 id="starters-title">Fiches qui cherchent un coup de main</h2>
+          <p>
+            Ces fiches de penseurs sont encore concises : cliquez sur l’une d’elles pour la lire ou
+            suggérer un enrichissement sourcé.
+          </p>
+        </div>
+
+        <div class="starter-grid">
+          {starterProfiles.map((entry) => (
+            <div class="starter-card">
+              <div class="starter-top">
+                <a class="starter-title" href={entry.url}>{entry.title}</a>
+                <span class="pill">{entry.lineCount} l.</span>
+              </div>
+              <p class="starter-excerpt">
+                {entry.excerpt || 'Fiche encore concise, prête à être enrichie avec des sources fiables.'}
+              </p>
+              <div class="starter-actions">
+                <a href={entry.url} class="starter-read">Lire la fiche</a>
+                <button
+                  type="button"
+                  class="starter-suggest"
+                  data-suggest-title={entry.title}
+                >
+                  Suggérer un ajout →
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Aide optionnelle avec ChatGPT / Claude (sobre et pliable) -->
+      <section class="contrib-block" aria-labelledby="friendly-ai-title">
+        <details class="helper-details">
+          <summary id="friendly-ai-title">
+            Vous utilisez ChatGPT, Claude ou Gemini ? Copier un petit modèle sans jargon
+          </summary>
+          <div class="helper-body">
+            <p>
+              Collez ce court texte dans votre assistant habituel pour préparer un brouillon bien
+              sourcé, relisez-le, puis collez l’essentiel dans le formulaire ci-dessus.
+            </p>
+            <div class="prompt-box">
+              <div class="prompt-box-bar">
+                <span class="prompt-box-label">Modèle simple · Chat web</span>
+                <button type="button" class="copy-btn" id="copy-simple-prompt-btn">
+                  <span aria-hidden="true">⧉</span>
+                  <span class="copy-btn-text">Copier ce modèle</span>
+                </button>
+              </div>
+              <pre class="prompt-pre prompt-pre-compact"><code id="simple-ai-prompt">{SIMPLE_AI_PROMPT}</code></pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 3 règles d'or -->
+      <section class="contrib-block" aria-labelledby="rules-title">
+        <div class="block-head">
+          <h2 id="rules-title">Nos trois règles d’or</h2>
+          <p>Ce qui garantit la fiabilité de philo.page pour les lecteurs, étudiants et enseignants.</p>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <span class="rule-num">01</span>
+            <h3>Toujours une source fiable</h3>
+            <p>
+              Un livre, une édition ou une encyclopédie reconnue (Stanford, Britannica, Gallica,
+              Perseus, Wikisource relu) plutôt que Wikipédia seule.
+            </p>
+          </div>
+          <div class="rule-card">
+            <span class="rule-num">02</span>
+            <h3>Jamais de citation inventée</h3>
+            <p>
+              Mieux vaut reformuler une idée ou signaler un doute que reprendre une formule virale
+              non vérifiée dans le texte original.
+            </p>
+          </div>
+          <div class="rule-card">
+            <span class="rule-num">03</span>
+            <h3>Relu avant publication</h3>
+            <p>
+              Chaque proposition passe une vérification automatique puis une relecture humaine.
+              N’hésitez pas à contribuer même pour une petite précision.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Passerelle discrète vers le mode avancé -->
+      <section class="callout-banner bridge-banner">
+        <div class="bridge-copy">
+          <h2>Vous utilisez Claude Code, Codex, Cursor ou Git ?</h2>
+          <p>
+            Accédez au studio de prompts complet pour agents autonomes, au protocole Pull Request et
+            aux endpoints JSON.
+          </p>
+        </div>
+        <button type="button" class="bridge-btn" id="switch-to-tech-btn">
+          Ouvrir le mode avancé &amp; IA →
+        </button>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PANNEAU 2 : MODE AVANCÉ & IA (PROTOCOLE COMPLET, PR & API)       -->
+    <!-- ================================================================ -->
+    <div id="panel-tech" role="tabpanel" aria-labelledby="tab-tech" class="audience-panel" hidden>
+      <section class="tech-stats-grid" aria-label="Indicateurs du corpus">
+        <div class="tech-stat-card">
+          <span class="tech-stat-label">Corpus publié</span>
+          <strong class="tech-stat-value">{vault.stats.totalEntries}</strong>
+          <span class="tech-stat-sub">fiches Markdown</span>
+        </div>
+        <div class="tech-stat-card">
+          <span class="tech-stat-label">Maillage interne</span>
+          <strong class="tech-stat-value">{vault.stats.totalLinks.toLocaleString('fr-FR')}</strong>
+          <span class="tech-stat-sub">liens vérifiés</span>
+        </div>
+        <div class="tech-stat-card">
+          <span class="tech-stat-label">Collation imprimé</span>
+          <strong class="tech-stat-value">{vault.stats.collatedCount}</strong>
+          <span class="tech-stat-sub">fiches collationnées</span>
+        </div>
+        <div class="tech-stat-card">
+          <span class="tech-stat-label">Porte de qualité</span>
+          <strong class="tech-stat-value">9 + PR</strong>
+          <span class="tech-stat-sub">garde-fous CI</span>
+        </div>
+      </section>
 
       <section class="prompt-studio" aria-labelledby="prompt-studio-title">
         <div class="prompt-studio-head">
-          <div>
-            <h2 id="prompt-studio-title">Prompt prêt à copier pour votre agent IA</h2>
-            <p class="prompt-studio-sub">
-              Choisissez un type de mission, copiez les instructions et collez-les dans votre agent
-              (Claude Code, Codex, Antigravity, Cursor, Gemini CLI…). Le bloc couvre{' '}
-              <strong>quoi rechercher</strong>, <strong>comment sourcer et vérifier</strong>, puis{' '}
-              <strong>comment déposer la Pull Request sur GitHub</strong>.
-            </p>
-          </div>
+          <h2 id="prompt-studio-title">Prompt prêt à copier pour votre agent IA</h2>
+          <p class="prompt-studio-sub">
+            Choisissez une mission, copiez les instructions et collez-les dans votre agent (Claude
+            Code, Codex, Antigravity, Cursor, Gemini CLI…). Le bloc couvre{' '}
+            <strong>quoi rechercher</strong>, <strong>comment sourcer et vérifier</strong>, puis{' '}
+            <strong>comment déposer la Pull Request sur GitHub</strong>.
+          </p>
         </div>
 
         <div class="mission-tabs" role="tablist" aria-label="Type de mission">
@@ -184,105 +495,286 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
         </div>
       </section>
 
-      <div class="prose">
-        <h2>Quelle méthode pour commencer ?</h2>
-        <div class="method-grid">
-          <div class="method-card method-card-primary">
-            <div class="method-step">Option A · Recommandée</div>
-            <h3>Agent avec terminal (PR clé en main)</h3>
-            <p>
-              Utilisez un agent capable d’exécuter Git et Python (<strong>Claude Code</strong>,{' '}
-              <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>,{' '}
-              <strong>Gemini CLI</strong>) avec <code>gh</code> authentifié sur votre compte GitHub.
-              Commencez par la mission <strong>« Creuser une fiche courte »</strong> : le fichier
-              existe déjà, aucun dossier à créer, et l’agent vérifie <code>quality_gate.py</code>{' '}
-              en local avant d’ouvrir la PR.
-            </p>
+      <article class="article-main tech-doc-card">
+        <div class="prose">
+          <h2 style="margin-top: 0;">Deux méthodes de dépôt</h2>
+          <div class="method-grid">
+            <div class="method-card method-card-primary">
+              <div class="method-step">Option A · Recommandée</div>
+              <h3>Agent avec terminal (PR clé en main)</h3>
+              <p>
+                Utilisez un agent capable d’exécuter Git et Python (<strong>Claude Code</strong>,{' '}
+                <strong>Codex</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>,{' '}
+                <strong>Gemini CLI</strong>) avec <code>gh</code> authentifié sur votre compte
+                GitHub. L’agent vérifie <code>quality_gate.py</code> en local avant d’ouvrir la PR.
+              </p>
+            </div>
+            <div class="method-card">
+              <div class="method-step">Option B · Sans terminal</div>
+              <h3>Chat web + éditeur GitHub</h3>
+              <p>
+                Avec un chat sans accès shell (ChatGPT, Claude, Gemini web), collez les parties 1 et
+                2 du prompt en demandant le Markdown complet et les sources. Ouvrez ensuite la fiche
+                sur <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>{' '}
+                et cliquez sur <em>Edit this file</em> (crayon).
+              </p>
+            </div>
           </div>
-          <div class="method-card">
-            <div class="method-step">Option B · Sans terminal</div>
-            <h3>Chat web + éditeur GitHub</h3>
-            <p>
-              Si vous utilisez un chat sans accès shell (ChatGPT, Claude, Gemini web), collez les
-              parties 1 et 2 du prompt en demandant le Markdown complet et la liste des sources.
-              Ouvrez ensuite la fiche sur{' '}
-              <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>,
-              cliquez sur <em>Edit this file</em> (crayon) : GitHub crée automatiquement votre fork
-              et votre Pull Request, puis la CI lance <code>quality_gate.py</code>.
-            </p>
+
+          <h2>Flux technique (Fork → PR → CI)</h2>
+          <ol>
+            <li>
+              <strong>Découvrir les besoins ouverts</strong> : lire <code>NOW.md</code>,{' '}
+              <code>PLAN.md</code> et <a href="/api/needs.json"><code>/api/needs.json</code></a>{' '}
+              (fiches courtes, penseurs sans œuvre liée), ainsi que{' '}
+              <a href="/api/corpus.json"><code>/api/corpus.json</code></a>.
+            </li>
+            <li>
+              <strong>Sourcer sur le primaire</strong> : consulter des éditions vérifiables
+              (Perseus, Internet Archive, Gallica, Wikisource proofread, SEP, IEP). Chaque citation
+              indique son locus exact et son statut (collationné / attesté / attribué).
+            </li>
+            <li>
+              <strong>Ouvrir une Pull Request</strong> : fork + branche dédiée, liens internes{' '}
+              <code>[[C_Philosophes/Platon|Platon]]</code> avec casse exacte et bidirectionnalité
+              hub → penseur.
+            </li>
+            <li>
+              <strong>Passer la porte de qualité à deux étages</strong> :{' '}
+              <code>python3 scripts/quality_gate.py --changed --check-urls</code> (9 garde-fous
+              globaux + porte stricte PR : schéma, ≥ 2 sources HTTPS dont ≥ 1 autoritaire, vivacité
+              HTTP, maillage minimal).
+            </li>
+            <li>
+              <strong>Validation humaine &amp; déploiement</strong> : après relecture, la fusion sur{' '}
+              <code>main</code> redéploie automatiquement <strong>philo.page</strong>.
+            </li>
+          </ol>
+
+          <h2>Endpoints machines (lecture seule)</h2>
+          <div class="api-grid">
+            <a class="api-card" href="/api/corpus.json">
+              <code>/api/corpus.json</code>
+              <span>Catalogue complet des fiches, catégories, métriques et liens GitHub.</span>
+            </a>
+            <a class="api-card" href="/api/needs.json">
+              <code>/api/needs.json</code>
+              <span>Liste priorisée des fiches courtes et des penseurs sans œuvre liée.</span>
+            </a>
+            <a class="api-card" href="/api/empreinte.json">
+              <code>/api/empreinte.json</code>
+              <span>Score d’empreinte philosophique sur 100 calculé sur le graphe.</span>
+            </a>
+            <a class="api-card" href="/api/graph.json">
+              <code>/api/graph.json</code>
+              <span>Nœuds et arêtes du graphe philosophique.</span>
+            </a>
+            <a class="api-card" href="/search-index.json">
+              <code>/search-index.json</code>
+              <span>Index de recherche plein texte.</span>
+            </a>
           </div>
         </div>
+      </article>
 
-        <h2>1. GitHub comme base de données unique</h2>
-        <p>
-          Le site <strong>philo.page</strong> est généré directement à partir des fichiers Markdown
-          du dépôt <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">soloofboom/Philo</a>.
-          Aucune IA ni aucun contributeur n’écrit directement sur la branche <code>main</code> :
-          toute proposition passe par une <strong>Pull Request</strong> vérifiable.
-        </p>
-
-        <h2>2. Flux de contribution pour une IA externe</h2>
-        <ol>
-          <li>
-            <strong>Découvrir les besoins ouverts</strong> : lire <code>NOW.md</code>,{' '}
-            <code>PLAN.md</code> et l’endpoint statique{' '}
-            <a href="/api/needs.json"><code>/api/needs.json</code></a> (fiches courtes à creuser,
-            penseurs sans œuvre liée), ainsi que l’index complet{' '}
-            <a href="/api/corpus.json"><code>/api/corpus.json</code></a>.
-          </li>
-          <li>
-            <strong>Sourcer sur le primaire</strong> : consulter des éditions vérifiables
-            (Perseus, Internet Archive, Gallica, Wikisource proofread, SEP, IEP). Chaque citation
-            indique sa localisation exacte (pagination Stephanus, Bekker, folio, section) et son
-            statut (collationné / attesté / attribué).
-          </li>
-          <li>
-            <strong>Ouvrir une Pull Request</strong> : travailler sur un fork + branche dédiée,
-            respecter le format des liens internes <code>[[C_Philosophes/Platon|Platon]]</code>{' '}
-            avec la casse exacte, et la bidirectionnalité hub → penseur.
-          </li>
-          <li>
-            <strong>Passer le sas automatique (CI)</strong> : la porte de qualité à deux étages{' '}
-            <code>python3 scripts/quality_gate.py --changed --check-urls</code> contrôle{' '}
-            <strong>9 garde-fous globaux</strong> (liens, bidirectionnalité, profondeur, citations,
-            artefacts, <code>INDEX.md</code>, casse exacte, collation, hygiène) <strong>+ la porte
-            stricte PR</strong> (schéma, ≥ 2 sources HTTPS dont ≥ 1 autoritaire, vivacité HTTP,
-            maillage minimal, statuts de citations).
-          </li>
-          <li>
-            <strong>Validation humaine &amp; publication</strong> : après relecture, la fusion sur
-            <code>main</code> redéploie automatiquement <strong>philo.page</strong>.
-          </li>
-        </ol>
-
-        <h2>3. État actuel du corpus</h2>
-        <ul>
-          <li><strong>{vault.stats.totalEntries}</strong> fiches publiées</li>
-          <li><strong>{vault.stats.totalLinks.toLocaleString('fr-FR')}</strong> liens internes vérifiés</li>
-          <li><strong>{vault.stats.collatedCount}</strong> fiches avec citations collationnées sur imprimé</li>
-        </ul>
-
-        <h2>4. Endpoints machines (lecture seule)</h2>
-        <ul>
-          <li><a href="/api/corpus.json"><code>/api/corpus.json</code></a> — catalogue complet des fiches, catégories, métriques et liens GitHub.</li>
-          <li><a href="/api/needs.json"><code>/api/needs.json</code></a> — liste priorisée des fiches courtes et des penseurs sans œuvre liée.</li>
-          <li><a href="/api/empreinte.json"><code>/api/empreinte.json</code></a> — score d’empreinte philosophique sur 100 calculé sur le graphe.</li>
-          <li><a href="/api/graph.json"><code>/api/graph.json</code></a> — nœuds et arêtes du graphe philosophique.</li>
-          <li><a href="/search-index.json"><code>/search-index.json</code></a> — index de recherche plein texte.</li>
-        </ul>
-      </div>
-    </article>
+      <section class="callout-banner bridge-banner">
+        <div class="bridge-copy">
+          <h2>Envie d’une voie plus directe sans Git ni terminal ?</h2>
+          <p>Revenez à l’interface guidée pour envoyer une correction ou une suggestion en 30 secondes.</p>
+        </div>
+        <button type="button" class="bridge-btn" id="switch-to-simple-btn">
+          ← Retour au mode simple
+        </button>
+      </section>
+    </div>
   </div>
 
   <script is:inline define:vars={{ repoUrl: GITHUB_REPO_URL }}>
     (function () {
+      /* ---------------- Audience mode switcher ---------------- */
+      const modeTabs = Array.from(document.querySelectorAll('.mode-tab'));
+      const panelSimple = document.getElementById('panel-simple');
+      const panelTech = document.getElementById('panel-tech');
+      const switchToTechBtn = document.getElementById('switch-to-tech-btn');
+      const switchToSimpleBtn = document.getElementById('switch-to-simple-btn');
+
+      function setAudience(mode, updateHash) {
+        const isTech = mode === 'tech';
+        modeTabs.forEach((tab) => {
+          const active = tab.getAttribute('data-audience') === (isTech ? 'tech' : 'simple');
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (panelSimple) panelSimple.hidden = isTech;
+        if (panelTech) panelTech.hidden = !isTech;
+        if (updateHash) {
+          const targetHash = isTech ? '#mode-ia' : '';
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', targetHash || window.location.pathname);
+          }
+        }
+      }
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          setAudience(tab.getAttribute('data-audience') || 'simple', true);
+        });
+      });
+
+      switchToTechBtn?.addEventListener('click', () => {
+        setAudience('tech', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      switchToSimpleBtn?.addEventListener('click', () => {
+        setAudience('simple', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const initialHash = (window.location.hash || '').toLowerCase();
+      if (initialHash === '#mode-ia' || initialHash === '#ia' || initialHash === '#avance') {
+        setAudience('tech', false);
+      }
+
+      /* ---------------- Simple form & quick presets ---------------- */
+      const simpleForm = document.getElementById('simple-contrib-form');
+      const subjectInput = document.getElementById('simple-subject');
+      const detailsInput = document.getElementById('simple-details');
+      const sourceInput = document.getElementById('simple-source');
+      const composerEl = document.getElementById('suggestion-composer');
+      const wayCards = Array.from(document.querySelectorAll('.way-card[data-preset]'));
+
+      const KIND_META = {
+        erreur: {
+          prefix: 'Correction',
+          placeholderSubject: 'ex. Platon, Kant, Justice…',
+          placeholderDetails: 'Quelle erreur, coquille ou imprécision avez-vous repérée ?',
+        },
+        idee: {
+          prefix: 'Proposition',
+          placeholderSubject: 'ex. Simone Weil, Ibn Sina, Concept d’absurde…',
+          placeholderDetails: 'Pourquoi ce penseur, cette œuvre ou ce concept serait-il utile sur philo.page ?',
+        },
+        source: {
+          prefix: 'Enrichissement',
+          placeholderSubject: 'ex. Malebranche, L’Éthique de Spinoza…',
+          placeholderDetails: 'Quel ajout, précision ou citation vérifiée souhaitez-vous partager ?',
+        },
+      };
+
+      function selectKind(kind) {
+        const radio = simpleForm?.querySelector(`input[name="kind"][value="${kind}"]`);
+        if (radio) radio.checked = true;
+        wayCards.forEach((c) => {
+          c.classList.toggle('is-selected', c.getAttribute('data-preset') === kind);
+        });
+        const meta = KIND_META[kind] || KIND_META.erreur;
+        if (subjectInput) subjectInput.placeholder = meta.placeholderSubject;
+        if (detailsInput) detailsInput.placeholder = meta.placeholderDetails;
+      }
+
+      simpleForm?.querySelectorAll('input[name="kind"]').forEach((radio) => {
+        radio.addEventListener('change', () => selectKind(radio.value));
+      });
+
+      wayCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const preset = card.getAttribute('data-preset') || 'erreur';
+          selectKind(preset);
+          composerEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => subjectInput?.focus(), 320);
+        });
+      });
+
+      document.querySelectorAll('.starter-suggest[data-suggest-title]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-suggest-title') || '';
+          selectKind('source');
+          if (subjectInput) subjectInput.value = title;
+          composerEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => detailsInput?.focus(), 320);
+        });
+      });
+
+      simpleForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const checked = simpleForm.querySelector('input[name="kind"]:checked');
+        const kind = checked ? checked.value : 'erreur';
+        const meta = KIND_META[kind] || KIND_META.erreur;
+        const subject = (subjectInput?.value || '').trim();
+        const details = (detailsInput?.value || '').trim();
+        const source = (sourceInput?.value || '').trim();
+
+        const issueTitle = subject ? `${meta.prefix} : ${subject}` : `${meta.prefix} pour philo.page`;
+        const bodyLines = [
+          `**Type** : ${meta.prefix}`,
+          subject ? `**Fiche / sujet** : ${subject}` : `**Fiche / sujet** : (à préciser)`,
+          '',
+          '### Proposition',
+          details || '(Décrivez ici votre suggestion, correction ou ajout)',
+          '',
+          '### Source(s) consultée(s)',
+          source || '(Ajoutez si possible un lien, un livre ou une édition)',
+        ];
+
+        const url = `${repoUrl}/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(
+          bodyLines.join('\n')
+        )}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      /* ---------------- Copy helper ---------------- */
+      async function copyText(text, btn, defaultLabel) {
+        if (!text || !btn) return;
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch {
+          copied = false;
+        }
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch {
+            copied = false;
+          }
+          document.body.removeChild(ta);
+        }
+        const labelEl = btn.querySelector('.copy-btn-text');
+        if (copied && labelEl) {
+          btn.classList.add('copied');
+          labelEl.textContent = 'Copié ✓';
+          clearTimeout(btn._resetTimer);
+          btn._resetTimer = setTimeout(() => {
+            btn.classList.remove('copied');
+            labelEl.textContent = defaultLabel;
+          }, 2400);
+        }
+      }
+
+      const simpleCopyBtn = document.getElementById('copy-simple-prompt-btn');
+      const simplePromptEl = document.getElementById('simple-ai-prompt');
+      simpleCopyBtn?.addEventListener('click', () => {
+        copyText(simplePromptEl?.textContent || '', simpleCopyBtn, 'Copier ce modèle');
+      });
+
+      /* ---------------- Advanced AI Prompt Studio ---------------- */
       const tabs = Array.from(document.querySelectorAll('.mission-tab'));
       const targetInput = document.getElementById('prompt-target-input');
       const clearBtn = document.getElementById('prompt-target-clear');
       const promptEl = document.getElementById('agent-prompt');
       const boxLabel = document.getElementById('prompt-box-label');
       const copyBtn = document.getElementById('copy-prompt-btn');
-      const copyBtnText = copyBtn?.querySelector('.copy-btn-text');
 
       let activeMission = 'creusement';
 
@@ -380,7 +872,8 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
           ``,
           `Format et maillage du coffre :`,
           `- Suis la structure de C_Philosophes/_TEMPLATE.md (modèles de référence : C_Philosophes/Platon.md et C_Philosophes/Aristote.md).`,
-          `- Utilise le format strict [[Dossier/Fiche|Libellé]] en respectant la CASSE EXACTE des chemins (sensible sur Linux/CI).`,
+          `- Utilise le format strict [[Dossier/Fiche|Libellé]] en respectant la CASSE EXACTE des chemins (sensible sur Linux/CI), toujours avec un libellé humain (jamais [../C_Philosophes/Platon.md]).`,
+          `- N'insère JAMAIS de note de cuisine interne dans le texte public (pas de « Note d'œuvre », « Note de concept », « Les fiches vivent dans C_Philosophes/ », « pas de duplication » ni de checklist « ## À compléter »).`,
           `- Bidirectionnalité obligatoire des hubs : si tu ajoutes un lien depuis un hub (D_Oeuvres, E_Concepts, B_Disciplines, périodes 01_..07_) vers un penseur, pose le lien retour dans la fiche du penseur.`,
           `- Inclure obligatoirement une section ## Sources avec au moins 2 URLs HTTPS vérifiables dont >= 1 source autoritaire (Perseus, SEP, IEP, Internet Archive, Gallica, Wikisource, Remacle, Britannica, Persée, Cairn…). Wikipedia seule est refusée.`,
           `- Termine la fiche par un pied de vérification daté :`,
@@ -458,44 +951,8 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
         render();
       });
 
-      let resetTimer = null;
-      copyBtn?.addEventListener('click', async () => {
-        const text = promptEl?.textContent || '';
-        if (!text) return;
-        let copied = false;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(text);
-            copied = true;
-          }
-        } catch {
-          copied = false;
-        }
-        if (!copied) {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            copied = document.execCommand('copy');
-          } catch {
-            copied = false;
-          }
-          document.body.removeChild(ta);
-        }
-
-        if (copied && copyBtn && copyBtnText) {
-          copyBtn.classList.add('copied');
-          copyBtnText.textContent = 'Copié ✓';
-          if (resetTimer) clearTimeout(resetTimer);
-          resetTimer = setTimeout(() => {
-            copyBtn.classList.remove('copied');
-            copyBtnText.textContent = 'Copier les instructions';
-          }, 2400);
-        }
+      copyBtn?.addEventListener('click', () => {
+        copyText(promptEl?.textContent || '', copyBtn, 'Copier les instructions');
       });
 
       render();
@@ -505,7 +962,14 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
 
 <style>
   .contrib-page {
-    max-width: 900px;
+    max-width: 1040px;
+  }
+
+  /* Editorial header matching empreinte.astro */
+  .contrib-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--border);
   }
 
   .contrib-eyebrow {
@@ -535,9 +999,575 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
     font-family: var(--font-mono);
   }
 
+  .contrib-header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    margin: 0 0 0.55rem;
+    letter-spacing: -0.015em;
+  }
+
+  .contrib-lead {
+    margin: 0 0 1.3rem;
+    max-width: 720px;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+
+  /* Pill mode switcher matching empreinte.astro .emp-tabs */
+  .mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mode-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.14s ease;
+  }
+
+  .mode-tab:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .mode-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .mode-tab-sub {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+
+  .audience-panel[hidden] {
+    display: none;
+  }
+
+  /* Section blocks */
+  .contrib-block {
+    margin: 0 0 2.25rem;
+  }
+
+  .block-head {
+    margin-bottom: 1rem;
+  }
+
+  .block-head h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.22;
+    margin: 0 0 0.28rem;
+    letter-spacing: -0.01em;
+  }
+
+  .block-head p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
+  /* 3 simple ways cards — matching .emp-summary-card */
+  .way-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .way-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 1.1rem 1.2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .way-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .way-card.is-selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+
+  .way-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .way-kicker {
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+
+  .way-time {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+
+  .way-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+    line-height: 1.25;
+  }
+
+  .way-card p {
+    margin: 0 0 0.85rem;
+    font-size: 0.89rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .way-cta {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Guided composer panel */
+  .composer-panel {
+    margin: 0 0 2.4rem;
+    padding: 1.5rem 1.65rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .composer-panel h2 {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    line-height: 1.22;
+    margin: 0 0 0.3rem;
+  }
+
+  .composer-sub {
+    margin: 0 0 1.15rem;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+
+  .kind-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .kind-chip {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .kind-chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .kind-chip span {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.14s ease;
+  }
+
+  .kind-chip:hover span {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .kind-chip input:checked + span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .kind-chip input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .composer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .field-group label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .field-opt {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .field-group input,
+  .field-group textarea {
+    width: 100%;
+    padding: 0.6rem 0.82rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .field-group input::placeholder,
+  .field-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.78;
+  }
+
+  .field-group input:focus,
+  .field-group textarea:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  .composer-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+  }
+
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.64rem 1.15rem;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.14s ease, transform 0.12s ease;
+  }
+
+  .btn-accent:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .composer-note {
+    margin: 0;
+    flex: 1 1 260px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Starter profiles — matching global .card rhythm */
+  .starter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .starter-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.2rem;
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .starter-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .starter-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .starter-title {
+    font-family: var(--font-serif);
+    font-size: 1.14rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  .starter-title:hover {
+    color: var(--accent);
+  }
+
+  .starter-excerpt {
+    margin: 0 0 0.85rem;
+    font-size: 0.87rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .starter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.83rem;
+  }
+
+  .starter-read {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .starter-read:hover {
+    color: var(--text);
+  }
+
+  .starter-suggest {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .starter-suggest:hover {
+    text-decoration: underline;
+  }
+
+  /* Collapsible simple AI helper — matching .emp-formula-box */
+  .helper-details {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.2rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .helper-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+
+  .helper-body {
+    margin-top: 0.85rem;
+  }
+
+  .helper-body > p {
+    margin: 0 0 0.85rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Golden rules */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .rule-card {
+    padding: 1.15rem 1.2rem;
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .rule-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .rule-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+  }
+
+  .rule-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  /* Bridge banner extending global .callout-banner */
+  .bridge-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .bridge-copy h2 {
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    margin: 0 0 0.2rem;
+  }
+
+  .bridge-copy p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .bridge-btn {
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+  }
+
+  .bridge-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* ---------------- Tech / AI Panel ---------------- */
+  .tech-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .tech-stat-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tech-stat-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .tech-stat-value {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--accent);
+  }
+
+  .tech-stat-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+
   .prompt-studio {
-    margin: 1.75rem 0 2.25rem;
-    padding: 1.35rem 1.4rem;
+    margin: 0 0 1.75rem;
+    padding: 1.35rem 1.45rem;
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
@@ -716,7 +1746,7 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
   .prompt-pre {
     margin: 0;
     padding: 1rem 1.1rem;
-    max-height: 480px;
+    max-height: 460px;
     overflow: auto;
     font-family: var(--font-mono);
     font-size: 0.8rem;
@@ -724,6 +1754,13 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
     color: var(--text);
     white-space: pre-wrap;
     word-break: break-word;
+  }
+
+  .prompt-pre-compact {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    max-height: 300px;
   }
 
   .prompt-pre code {
@@ -734,6 +1771,10 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
     border-radius: 0;
   }
 
+  .tech-doc-card {
+    margin-bottom: 1.75rem;
+  }
+
   .method-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -742,10 +1783,11 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
   }
 
   .method-card {
-    background: var(--bg-elevated);
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1.05rem 1.15rem;
+    font-family: var(--font-sans);
   }
 
   .method-card-primary {
@@ -775,14 +1817,70 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
     line-height: 1.55;
   }
 
+  .api-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    font-family: var(--font-sans);
+  }
+
+  .api-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none !important;
+    transition: border-color 0.14s ease, transform 0.14s ease;
+  }
+
+  .api-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .api-card code {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: none;
+    padding: 0;
+  }
+
+  .api-card span {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 820px) {
+    .way-grid,
+    .rules-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tech-stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .composer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 640px) {
+    .composer-panel,
     .prompt-studio {
-      padding: 1rem;
+      padding: 1.1rem;
     }
 
     .prompt-pre {
       font-size: 0.75rem;
-      max-height: 380px;
+      max-height: 360px;
     }
   }
 </style>

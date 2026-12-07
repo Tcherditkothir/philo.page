@@ -34,8 +34,6 @@
 - **Discipline** → [[B_Disciplines/Discipline/Discipline|Discipline]]
 - **Concepts** → [[E_Concepts/Concept/Concept|Concept]]
 
-> Convention : tout penseur déjà fiché s'écrit en lien `[[C_Philosophes/<Fiche>|<Nom>]]` (casse exacte) ; l'un des quatre types ouvre la ligne. Poser les liens retour dans chaque hub lié (période, discipline, concept, œuvre).
-
 ## Sources
 - [Stanford Encyclopedia of Philosophy — Nom](https://plato.stanford.edu/entries/...) — notice doctrinale et bibliographie
 - [Source primaire — Titre (édition / archive)](https://...) — texte ou fac-similé consulté

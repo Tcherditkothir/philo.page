@@ -674,6 +674,18 @@ a.pill:hover {
   font-weight: 500;
 }
 
+.article-chapeau {
+  margin: 0 0 1.45rem;
+  padding: 0.75rem 1.05rem;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--bg-subtle));
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
 /* Prose typography */
 .prose {
   font-family: var(--font-serif);

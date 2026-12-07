@@ -4,17 +4,34 @@ import { CATEGORIES, CATEGORY_BY_KEY, getVault, type CategoryKey, type VaultEntr
 
 export function getStaticPaths() {
   const vault = getVault();
-  return vault.entries.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry },
-  }));
+  const routes: Array<{
+    params: { slug: string };
+    props: { entry: VaultEntry; redirectTo: string | null };
+  }> = [];
+
+  for (const entry of vault.entries) {
+    // Primary clean public route (e.g. /penseurs/platon/, /oeuvres/giordano-bruno/)
+    routes.push({
+      params: { slug: entry.publicSlug },
+      props: { entry, redirectTo: null },
+    });
+    // Legacy vault-path redirect (e.g. /C_Philosophes/Platon/ -> /penseurs/platon/)
+    if (entry.slug !== entry.publicSlug) {
+      routes.push({
+        params: { slug: entry.slug },
+        props: { entry, redirectTo: entry.url },
+      });
+    }
+  }
+  return routes;
 }
 
 interface Props {
   entry: VaultEntry;
+  redirectTo: string | null;
 }
 
-const { entry } = Astro.props;
+const { entry, redirectTo } = Astro.props;
 const vault = getVault();
 const catMeta = CATEGORY_BY_KEY[entry.category];
 
@@ -48,10 +65,30 @@ const directLinks = allNeighborSlugs
 const graphFocusUrl = `/graphe/?focus=${encodeURIComponent(entry.slug)}`;
 ---
 
+{redirectTo ? (
+  <html lang="fr">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Redirection — {entry.title}</title>
+      <meta name="robots" content="noindex" />
+      <link rel="canonical" href={`https://philo.page${redirectTo}`} />
+      <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />
+      <script is:inline define:vars={{ redirectTo }}>
+        window.location.replace(redirectTo + window.location.hash);
+      </script>
+    </head>
+    <body>
+      <p>
+        Redirection vers <a href={redirectTo}>{entry.title}</a>…
+      </p>
+    </body>
+  </html>
+) : (
 <BaseLayout
   title={entry.title}
   description={entry.excerpt || `${entry.title} — ${catMeta.label} sur philo.page`}
   activeNav={entry.category}
+  canonical={`https://philo.page${entry.url}`}
 >
   <div class="article-shell">
     <!-- Left Sidebar: Direct Connections List & Link to Full Graph -->
@@ -138,6 +175,10 @@ const graphFocusUrl = `/graphe/?focus=${encodeURIComponent(entry.slug)}`;
         </div>
       </header>
 
+      {entry.chapeau && (
+        <p class="article-chapeau" set:html={entry.chapeau} />
+      )}
+
       <div class="prose" set:html={entry.html} />
 
       {backlinkGroups.length > 0 && (
@@ -194,3 +235,4 @@ const graphFocusUrl = `/graphe/?focus=${encodeURIComponent(entry.slug)}`;
     </aside>
   </div>
 </BaseLayout>
+)}
