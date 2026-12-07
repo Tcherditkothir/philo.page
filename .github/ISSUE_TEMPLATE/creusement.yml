@@ -1,0 +1,48 @@
+name: Creusement d'une fiche penseur
+description: Approfondir et sourcer une fiche penseur existante (C_Philosophes/ ou F_Auteurs_Contemporains/)
+title: "Creusement : <Nom du penseur>"
+labels: ["creusement", "agent-ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Utilisez ce formulaire pour proposer ou cadrer le creusement d'une fiche penseur existante.
+        Tout contributeur (humain ou agent IA) doit suivre `AGENTS.md`, `VERIFICATION.md` et `C_Philosophes/_TEMPLATE.md`.
+  - type: input
+    id: target
+    attributes:
+      label: Fiche cible
+      description: Chemin exact dans le dépôt (casse sensible sur Linux)
+      placeholder: C_Philosophes/Levinas.md
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Objectif éditorial et points à approfondir
+      description: Sections à enrichir, biographie, thèses clés, réception, maillage manquant
+      placeholder: |
+        - Biographie et chronologie vérifiées
+        - Développement des idées clés et de la réception
+        - Citations vérifiées avec locus précis (ou collationnées dans `.collation/`)
+        - Maillage interne (`[[Dossier/Fiche|Libellé]]`)
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources primaires et autoritaires recommandées
+      description: SEP, IEP, Perseus, Gallica, Internet Archive, Wikisource proofread, Britannica, Persée, Cairn...
+      placeholder: |
+        - https://plato.stanford.edu/entries/...
+        - Édition primaire vérifiable (Gallica / Internet Archive / Wikisource)
+  - type: markdown
+    attributes:
+      value: |
+        ### Critères d'acceptation (bloquants en CI)
+        - [ ] Respect du gabarit `C_Philosophes/_TEMPLATE.md` (aucun encart interne ni lien brut)
+        - [ ] `## Sources` avec ≥ 2 URLs HTTPS vérifiables dont ≥ 1 source autoritaire (Wikipedia seule refusée)
+        - [ ] Statut ou locus explicite sur chaque citation (`attesté`, `collationné`, `attribué`, `paraphrase`)
+        - [ ] Pied `*Fact-check : AAAA-MM-JJ — vérifié : … ; reste à vérifier : …*` à jour
+        - [ ] `python3 scripts/quality_gate.py --changed --check-urls` → **PORTE OUVERTE**
+        - [ ] PR liée avec `Closes #<numéro>` (sans modifier `PLAN.md`)

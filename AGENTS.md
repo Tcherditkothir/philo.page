@@ -33,7 +33,7 @@
    - Œuvre : [`D_Oeuvres/_TEMPLATE.md`](./D_Oeuvres/_TEMPLATE.md) (modèle : [`Parmenide.md`](./D_Oeuvres/Parmenide/Parmenide.md))
    - Concept : [`E_Concepts/_TEMPLATE.md`](./E_Concepts/_TEMPLATE.md)
 3. [`VERIFICATION.md`](./VERIFICATION.md) avant d'écrire dates, citations ou attributions doctrinales
-4. Pour choisir une cible ou vérifier l'absence de doublon / homonyme : [`INDEX.md`](./INDEX.md), `python3 scripts/rank_philosophes.py --max-lines 100`, ou `https://philo.page/api/needs.json`
+4. Pour choisir une cible ou vérifier l'absence de doublon / homonyme : les Issues GitHub (`gh issue list --repo auxtempspossibles/philo.page --label agent-ready`), [`INDEX.md`](./INDEX.md), `python3 scripts/rank_philosophes.py --max-lines 100`, ou `https://philo.page/api/needs.json`
 
 ## 3. Les 8 règles non négociables
 

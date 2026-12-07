@@ -1,0 +1,42 @@
+name: Nouvelle fiche d'œuvre
+description: Créer une fiche d'œuvre fondatrice dans D_Oeuvres/<Titre_Court>_<Auteur>/
+title: "Nouvelle œuvre : <Titre> (<Auteur>)"
+labels: ["oeuvre", "agent-ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Utilisez ce formulaire pour proposer ou cadrer la création d'une fiche d'œuvre.
+        Modèle à suivre : `D_Oeuvres/_TEMPLATE.md` (exemple de référence : `D_Oeuvres/Parmenide/Parmenide.md`).
+  - type: input
+    id: author
+    attributes:
+      label: Penseur (fiche auteur existante)
+      placeholder: C_Philosophes/Hannah_Arendt.md
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Chemin cible proposé (ASCII, sans accents ni espaces)
+      placeholder: D_Oeuvres/Condition_homme_moderne_Arendt/Condition_homme_moderne_Arendt.md
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Périmètre, éditions et sources recommandées
+      description: Contexte historique, thèses clés, citations vérifiées/collationnées, liens retour à ajouter
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ### Critères d'acceptation (bloquants en CI)
+        - [ ] Dossier et fichier ASCII conforme à `D_Oeuvres/<Titre_Court>_<Auteur>/<Titre_Court>_<Auteur>.md`
+        - [ ] Ligne `Auteur : [[C_Philosophes/...|...]]` présente en tête
+        - [ ] Liens retour bidirectionnels ajoutés dans la fiche auteur et les fiches penseurs citées
+        - [ ] `## Sources` avec ≥ 2 URLs HTTPS dont ≥ 1 autoritaire ; citations avec locus/statut (ou collationnées dans `.collation/`)
+        - [ ] `INDEX.md` régénéré par `python3 scripts/build_index.py`
+        - [ ] `python3 scripts/quality_gate.py --changed --check-urls` → **PORTE OUVERTE**
+        - [ ] PR liée avec `Closes #<numéro>` (sans modifier `PLAN.md`)

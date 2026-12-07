@@ -8,7 +8,9 @@ Ce guide s'applique aux **contributeurs humains** comme aux **agents IA**. Si vo
 
 ## Ce que vous pouvez apporter
 
-1. **Creuser une fiche penseur courte** — repérez les priorités avec `python3 scripts/rank_philosophes.py --max-lines 100` ou sur `https://philo.page/api/needs.json`.
+Pour trouver une tâche prête à prendre (pour un humain ou un agent IA), consultez directement les **[GitHub Issues labellisées `agent-ready`](https://github.com/auxtempspossibles/philo.page/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready)** (`gh issue list --repo auxtempspossibles/philo.page --label agent-ready`) :
+
+1. **Creuser une fiche penseur courte** — repérez aussi les priorités avec `python3 scripts/rank_philosophes.py --max-lines 100` ou sur `https://philo.page/api/needs.json`.
 2. **Créer une fiche d'œuvre** (`D_Oeuvres/<Titre_Court>_<Auteur>/`) — prioriser les penseurs sans œuvre déclarée (`python3 scripts/coverage_authors.py`).
 3. **Créer ou approfondir un concept** (`E_Concepts/<Concept>/`).
 4. **Corriger un fait, sourcer ou collationner des citations** sur texte primaire (`.collation/` + `scripts/collation.py`).
@@ -47,7 +49,7 @@ Chaque PR est vérifiée automatiquement par `.github/workflows/quality.yml` sur
 1. **Forker et cloner le dépôt** :
    ```bash
    gh repo fork auxtempspossibles/philo.page --clone
-   cd Philo
+   cd philo.page
    ```
 2. **Créer une branche dédiée** :
    ```bash
@@ -70,7 +72,7 @@ Chaque PR est vérifiée automatiquement par `.github/workflows/quality.yml` sur
    git commit -m "Creusement : <Nom> (sources vérifiées)"
    git push -u origin contrib/<nom-du-sujet>
    ```
-   Remplissez toutes les sections de [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md).
+   Remplissez toutes les sections de [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md) et liez l'issue résolue si applicable (`Closes #<numéro>`).
 
 ---
 

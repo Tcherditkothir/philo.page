@@ -82,7 +82,7 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
 
 1. Forker et cloner le dépôt :
    gh repo fork auxtempspossibles/philo.page --clone
-   cd Philo
+   cd philo.page
    (Sans gh CLI : forker sur github.com/auxtempspossibles/philo.page puis git clone de ton fork.)
 
 2. Créer une branche dédiée au sujet :
@@ -524,7 +524,14 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
           <h2>Flux technique (Fork → PR → CI)</h2>
           <ol>
             <li>
-              <strong>Découvrir les besoins ouverts</strong> : lire <code>PLAN.md</code> et{' '}
+              <strong>Découvrir les besoins ouverts</strong> : consulter les{' '}
+              <a
+                href={`${GITHUB_REPO_URL}/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Issues <code>agent-ready</code>
+              </a>, lire <code>PLAN.md</code> et{' '}
               <a href="/api/needs.json"><code>/api/needs.json</code></a>{' '}
               (fiches courtes, penseurs sans œuvre liée), ainsi que{' '}
               <a href="/api/corpus.json"><code>/api/corpus.json</code></a>.
@@ -896,7 +903,7 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
           ``,
           `1. Forker et cloner le dépôt :`,
           `   gh repo fork auxtempspossibles/philo.page --clone`,
-          `   cd Philo`,
+          `   cd philo.page`,
           `   (Sans gh CLI : forker sur github.com/auxtempspossibles/philo.page puis git clone de ton fork.)`,
           ``,
           `2. Créer une branche dédiée au sujet :`,

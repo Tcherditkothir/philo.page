@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Guide de contribution (humains & agents IA)
+    url: https://github.com/auxtempspossibles/philo.page/blob/main/CONTRIBUTING.md
+    about: Protocole Fork → Branche → PR et exigences de la porte de qualité CI.
+  - name: Contrat agents IA (AGENTS.md)
+    url: https://github.com/auxtempspossibles/philo.page/blob/main/AGENTS.md
+    about: Standard opérationnel, templates et commandes de validation obligatoires.
+  - name: Besoins dynamiques (philo.page/contribuer)
+    url: https://philo.page/contribuer/
+    about: Générateur de prompts et liste dynamique des besoins (api/needs.json).

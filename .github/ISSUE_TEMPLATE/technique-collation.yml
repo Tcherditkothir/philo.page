@@ -1,0 +1,35 @@
+name: Collation, correction factuelle ou amélioration technique
+description: Collationner des citations sur texte primaire, corriger une erreur ou améliorer scripts/ et site/
+title: "Technique : <Description courte>"
+labels: ["technique"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Catégorie
+      options:
+        - Collation sur texte primaire (.collation/)
+        - Correction factuelle / sourçage
+        - Scripts & porte de qualité (scripts/)
+        - Site statique Astro (site/)
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: Fichier(s) concerné(s)
+      placeholder: D_Oeuvres/Discorsi_Galilee/Discorsi_Galilee.md
+  - type: textarea
+    id: details
+    attributes:
+      label: Description et critères de fin
+      description: Décrire précisément le problème, la modification attendue et comment vérifier le résultat.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ### Validation avant PR
+        - [ ] `python3 scripts/quality_gate.py --changed --check-urls` → **PORTE OUVERTE**
+        - [ ] Si `site/` est modifié : `npm --prefix site run build` réussit sans erreur
+        - [ ] PR liée avec `Closes #<numéro>` (sans modifier `PLAN.md`)
