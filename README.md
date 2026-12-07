@@ -112,18 +112,14 @@ La CI (`.github/workflows/quality.yml`) exécute une **porte à deux étages** �
 
 ---
 
-## Documentation de pilotage
+## Documentation
 
 | Fichier | Rôle |
 |---|---|
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Guide de contribution (humains & agents IA) |
 | [`AGENTS.md`](./AGENTS.md) | Contrat opérationnel unifié pour les agents IA |
 | [`VERIFICATION.md`](./VERIFICATION.md) | Protocole de fact-checking, sources et collation |
-| [`NOW.md`](./NOW.md) | État mesuré du coffre (maintenance) |
-| [`PLAN.md`](./PLAN.md) | File de travail courante (maintenance) |
-| [`PLAN/README.md`](./PLAN/README.md) | Index des archives de sessions et feuilles de route |
-| [`TODO.md`](./TODO.md) | Registre d'avancement |
-| [`JOURNAL.md`](./JOURNAL.md) | Journal chronologique des sessions |
+| [`PLAN.md`](./PLAN.md) | Chantiers éditoriaux et techniques ouverts |
 
 ---
 

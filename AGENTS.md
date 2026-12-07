@@ -11,12 +11,9 @@
 [philo.page](https://philo.page)). Les livrables sont des fiches **reliées entre elles**,
 **sourcées** et **vérifiables**.
 
-**Mode de contribution : commit puis push direct sur `main`. Pas de pull request.**
-Le dépôt est privé et maintenu par son propriétaire ; les agents IA y écrivent directement.
-`git push origin <branche>:main` (fast-forward vérifié avec `git merge-base --is-ancestor`),
-jamais `--force`. Le modèle « fork → branche → PR » de [`CONTRIBUTING.md`](./CONTRIBUTING.md)
-ne vaut que pour un contributeur **extérieur** ; un agent qui travaille dans `~/Philo` ne
-l'applique pas.
+**Mode de contribution :**
+- **Contributeurs externes** : Fork → branche dédiée → Pull Request sur `main` (voir [`CONTRIBUTING.md`](./CONTRIBUTING.md)).
+- **Maintenance directe** (agent mandaté par le mainteneur) : commit puis push direct sur `main` (`git push origin <branche>:main`, fast-forward vérifié avec `git merge-base --is-ancestor`, jamais `--force`).
 
 **Périmètre strict d'un lot (1 lot = 1 sujet = 1 commit) :**
 - **Autorisé** :
@@ -25,7 +22,7 @@ l'applique pas.
   - Les sources de collation versionnées dans `.collation/` + [`.collation/SOURCES.json`](./.collation/SOURCES.json) si des citations sont collationnées
   - [`INDEX.md`](./INDEX.md), **uniquement** régénéré par `python3 scripts/build_index.py` si une fiche est créée (ne jamais l'éditer à la main)
 - **Interdit dans un lot** :
-  - Ne jamais modifier `NOW.md`, `PLAN.md`, `TODO.md`, `JOURNAL.md` ni `PLAN/*` sans consigne explicite du propriétaire (fichiers de pilotage, réservés à la maintenance)
+  - Ne jamais modifier `PLAN.md` sans consigne explicite du mainteneur (pour éviter les conflits de fusion)
   - Ne jamais committer de fichiers d'outils locaux (`.agents/`, `.claude/`, `.cursor/`, `.obsidian/`), de chemins machine (`/Users/...`, `/home/...`) ni de clés/tokens
 
 ## 2. Ordre de lecture au démarrage (contexte minimal)
@@ -105,7 +102,7 @@ par `__cts__.xml`, texte français par `scripts/collation.py dump`, imprimé num
 `scripts/ia_page.py`. Les hôtes injoignables depuis cette machine sont listés là — ne pas les
 confondre avec des pages mortes.
 
-**Lancer la porte dans un worktree Orca échoue sur l'hygiène** : le fichier `.git` du worktree
+**Lancer la porte dans un `git worktree` échoue sur l'hygiène** : le fichier `.git` du worktree
 contient `gitdir: /Users/...`, que `hygiene_check.py` lit comme une fuite de chemin. Ce n'est
 pas une erreur de contenu. Pour un verdict propre, cloner la branche
 (`git clone -b <branche> . /tmp/verif`) et lancer la porte là.
@@ -123,8 +120,4 @@ pas une erreur de contenu. Pour un verdict propre, cloner la branche
 
 ## Note de maintenance (réservée aux mainteneurs du dépôt)
 
-Après fusion d'un lot sur `main`, le mainteneur met à jour l'état de pilotage :
-- [`NOW.md`](./NOW.md) (chiffres remesurés sur disque après fusion, datés du dernier commit de contenu)
-- [`PLAN.md`](./PLAN.md) (file vivante seule, ≤ 8 Ko ; les récits détaillés vont dans `PLAN/NN_<sujet>.md`)
-- [`JOURNAL.md`](./JOURNAL.md) (récit en tête) et [`TODO.md`](./TODO.md) (dernier bloc uniquement)
-- Ne jamais réécrire l'historique de `main` (`--force` interdit) ; garder un historique linéaire propre.
+Après fusion d'un lot sur `main`, le mainteneur met à jour [`PLAN.md`](./PLAN.md) si les chantiers ouverts évoluent (toujours à partir de chiffres remesurés sur disque) et garde un historique linéaire propre (`--force` interdit sans décision explicite).

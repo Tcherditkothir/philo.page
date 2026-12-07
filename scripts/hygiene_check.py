@@ -4,7 +4,7 @@ Contrôle d'hygiène globale du dépôt Philo (dépôt public).
 
 Contrôles bloquants :
   1. Liens Markdown [libellé](cible) valides dans la documentation racine
-     (README.md, AGENTS.md, CONTRIBUTING.md, VERIFICATION.md, NOW.md, PLAN.md, TODO.md)
+     (README.md, AGENTS.md, CONTRIBUTING.md, VERIFICATION.md, PLAN.md)
   2. Nommage ASCII sans espaces ni accents dans les 13 racines du coffre
   3. Zéro fuite de données personnelles, chemins locaux absolus (/Users/<nom>,
      /home/<nom>), secrets/tokens ou marqueurs d'infrastructure privée
@@ -28,14 +28,13 @@ RACINES = (
 )
 
 ROOT_DOCS = (
-    "README.md", "AGENTS.md", "CONTRIBUTING.md", "VERIFICATION.md",
-    "NOW.md", "PLAN.md", "TODO.md",
+    "README.md", "AGENTS.md", "CONTRIBUTING.md", "VERIFICATION.md", "PLAN.md",
 )
 
 SKIP_DIRS = {
-    ".git", ".agents", ".claude", ".copilot", ".cursor", ".codex", ".gemini",
+    ".git", ".agents", ".archive_locale", ".claude", ".copilot", ".cursor", ".codex", ".gemini",
     ".dsh-plugins", ".obsidian", ".opencode", ".pi", ".worktrees", ".zcode",
-    "__pycache__", "copilot", "node_modules", "dist", ".astro", "wiki",
+    "__pycache__", "copilot", "node_modules", "dist", ".astro", "wiki", "PLAN",
 }
 
 SKIP_FILES = {
@@ -44,6 +43,10 @@ SKIP_FILES = {
     # La déclaration des termes privés les contient par nature : la scanner ferait échouer
     # la porte sur le fichier censé la protéger. Il est ignoré par git, donc jamais publié.
     "private_terms.txt",
+    # Fichiers de pilotage locaux ignorés par git (hors dépôt public)
+    "NOW.md",
+    "TODO.md",
+    "JOURNAL.md",
 }
 
 BINARY_EXTS = {

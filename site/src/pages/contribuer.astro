@@ -36,7 +36,7 @@ Cible : choix automatique — sélectionne une candidate réelle dans PLAN.md (s
 ================================================================
 - Lis d'abord dans le dépôt : AGENTS.md, CONTRIBUTING.md, VERIFICATION.md et le modèle correspondant (C_Philosophes/_TEMPLATE.md, D_Oeuvres/_TEMPLATE.md ou E_Concepts/_TEMPLATE.md).
 - Consulte https://philo.page/api/needs.json (besoins ouverts) et https://philo.page/api/corpus.json (catalogue complet pour éviter tout doublon ou homonyme, ex. Melvil Dewey ≠ John Dewey).
-- Traite UN SEUL sujet par Pull Request (1 lot = 1 commit propre = 1 PR). Ne touche PAS aux fichiers de pilotage interne (NOW.md, PLAN.md, TODO.md, JOURNAL.md) pour éviter tout conflit de merge.
+- Traite UN SEUL sujet par Pull Request (1 lot = 1 commit propre = 1 PR). Ne touche PAS à PLAN.md pour éviter tout conflit de merge.
 - Avant d'écrire un lien interne [[...]], vérifie avec ls que le fichier cible existe réellement. Ne crée jamais de lien vers une fiche absente.
 
 ================================================================
@@ -524,8 +524,8 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
           <h2>Flux technique (Fork → PR → CI)</h2>
           <ol>
             <li>
-              <strong>Découvrir les besoins ouverts</strong> : lire <code>NOW.md</code>,{' '}
-              <code>PLAN.md</code> et <a href="/api/needs.json"><code>/api/needs.json</code></a>{' '}
+              <strong>Découvrir les besoins ouverts</strong> : lire <code>PLAN.md</code> et{' '}
+              <a href="/api/needs.json"><code>/api/needs.json</code></a>{' '}
               (fiches courtes, penseurs sans œuvre liée), ainsi que{' '}
               <a href="/api/corpus.json"><code>/api/corpus.json</code></a>.
             </li>
@@ -851,7 +851,7 @@ Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède 
           `- Lis d'abord dans le dépôt : AGENTS.md, CONTRIBUTING.md, VERIFICATION.md et le modèle correspondant (C_Philosophes/_TEMPLATE.md, D_Oeuvres/_TEMPLATE.md ou E_Concepts/_TEMPLATE.md).`,
           `- Consulte https://philo.page/api/needs.json (besoins ouverts) et https://philo.page/api/corpus.json (catalogue complet pour éviter tout doublon ou homonyme, ex. Melvil Dewey ≠ John Dewey).`,
           m.searchExtra,
-          `- Traite UN SEUL sujet par Pull Request (1 lot = 1 commit propre = 1 PR). Ne touche PAS aux fichiers de pilotage interne (NOW.md, PLAN.md, TODO.md, JOURNAL.md) pour éviter tout conflit de merge.`,
+          `- Traite UN SEUL sujet par Pull Request (1 lot = 1 commit propre = 1 PR). Ne touche PAS à PLAN.md pour éviter tout conflit de merge.`,
           `- Avant d'écrire un lien interne [[...]], vérifie avec ls que le fichier cible existe réellement. Ne crée jamais de lien vers une fiche absente.`,
           ``,
           `================================================================`,
