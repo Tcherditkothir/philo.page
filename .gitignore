@@ -40,3 +40,7 @@ site/.astro/
 
 # Termes privés de la machine (voir scripts/hygiene_check.py)
 private_terms.txt
+
+# veille locale (artefacts de session)
+.philowatch.py
+.philowatch.log
