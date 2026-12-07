@@ -1,0 +1,464 @@
+---
+import DocLayout from '../../components/DocLayout.astro';
+import { GITHUB_REPO_URL } from '../../lib/vault';
+---
+
+<DocLayout
+  pageKey="doc-outils"
+  title="Graphe, Empreinte & outils"
+  breadcrumbLabel="Graphe & outils"
+  kicker="04 / 04 · Outils & données"
+  lead="Explorer le réseau en carte interactive, lire l’indice d’Empreinte sur 100, utiliser les raccourcis clavier et accéder aux données JSON."
+  description="Mode d'emploi du Graphe WebGL, de l'indice Empreinte philo.page sur 100, des raccourcis clavier et des endpoints JSON."
+>
+  <!-- 1. Graphe des connaissances -->
+  <section aria-labelledby="graph-title">
+    <article class="doc-card tool-feature">
+      <div class="tool-head">
+        <span class="tool-icon" aria-hidden="true">✦</span>
+        <div>
+          <h2 id="graph-title">Le Graphe des connaissances</h2>
+          <span class="tool-sub">Cartographie WebGL (Sigma.js) · <code>/graphe/</code></span>
+        </div>
+      </div>
+
+      <p class="tool-intro">
+        Visualisez l’ensemble des fiches et de leurs liens dans un espace interactif pour repérer
+        les familles de pensée, les passerelles entre époques et les voisinages directs.
+      </p>
+
+      <div class="tool-points">
+        <div>
+          <h3>3 dispositions</h3>
+          <p>
+            <strong>ForceAtlas2</strong> (regroupement par densité de liens),{' '}
+            <strong>Chronologie</strong> (7 bandes de l’Antiquité au Contemporain) et{' '}
+            <strong>Familles</strong> (par catégorie).
+          </p>
+        </div>
+
+        <div>
+          <h3>Plus court chemin</h3>
+          <p>
+            Saisissez deux fiches (ex. <code>Platon → Deleuze</code>) pour tracer le chaînon de
+            liens le plus direct entre elles.
+          </p>
+        </div>
+
+        <div>
+          <h3>Voisinage &amp; filtres</h3>
+          <p>
+            Isolez le voisinage à <code>1 saut</code> ou <code>2 sauts</code>, ajustez le seuil de
+            connexions, la taille des cercles, la densité des noms ou filtrez sur les fiches
+            collationnées/vérifiées.
+          </p>
+        </div>
+
+        <div>
+          <h3>Inspecteur flottant</h3>
+          <p>
+            Cliquez sur un nœud pour lire son résumé et ses voisins directs, ou réduisez la carte en
+            onglet compact pour garder la vue dégagée.
+          </p>
+        </div>
+      </div>
+
+      <a class="tool-cta" href="/graphe/">Ouvrir le Graphe →</a>
+    </article>
+  </section>
+
+  <!-- 2. Indice Empreinte -->
+  <section aria-labelledby="empreinte-title">
+    <article class="doc-card tool-feature">
+      <div class="tool-head">
+        <span class="tool-icon" aria-hidden="true">◈</span>
+        <div>
+          <h2 id="empreinte-title">L’indice Empreinte philo.page</h2>
+          <span class="tool-sub">Classement sur 100 · <code>/empreinte/</code></span>
+        </div>
+      </div>
+
+      <p class="tool-intro">
+        Mesure automatiquement l’empreinte de chaque fiche à partir du graphe interne (zéro note
+        manuelle) par normalisation logarithmique <code>ln(1 + x) / ln(1 + x_max)</code>, avec le
+        sommet de chaque famille étalonné à <strong>98 / 100</strong>.
+      </p>
+
+      <div class="tiers-row" aria-label="Paliers visuels du score Empreinte">
+        <span class="tier-chip tier-major">≥ 80 · Majeur</span>
+        <span class="tier-chip tier-strong">60–79 · Fort</span>
+        <span class="tier-chip tier-mid">40–59 · Intermédiaire</span>
+        <span class="tier-chip tier-low">&lt; 40 · Émergent</span>
+      </div>
+
+      <div class="cols-grid">
+        <div><code>Liens</code> : rétroliens totaux reçus</div>
+        <div><code>Pairs</code> : autres penseurs reliés</div>
+        <div><code>Mentions</code> : occurrences du nom ou du titre</div>
+        <div><code>Concepts</code> : notions reliées</div>
+        <div><code>Disc.</code> : disciplines couvertes</div>
+        <div><code>Époq.</code> : époques traversées (sur 7)</div>
+      </div>
+
+      <a class="tool-cta" href="/empreinte/">Consulter l’Empreinte →</a>
+    </article>
+  </section>
+
+  <!-- 3. Raccourcis clavier -->
+  <section aria-labelledby="kbd-title">
+    <div class="doc-block-head">
+      <h2 id="kbd-title">Raccourcis clavier</h2>
+      <p>Pour chercher et ouvrir des fiches sans quitter le clavier.</p>
+    </div>
+
+    <div class="doc-card kbd-card">
+      <table class="kbd-table">
+        <thead>
+          <tr>
+            <th>Touche</th>
+            <th>Où</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="kbd">⌘K</span> / <span class="kbd">Ctrl+K</span>
+            </td>
+            <td>Partout</td>
+            <td>Ouvrir ou fermer la recherche globale</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="kbd">↑</span> <span class="kbd">↓</span>
+            </td>
+            <td>Recherche &amp; filtres</td>
+            <td>Parcourir les fiches proposées</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="kbd">↵</span> / <span class="kbd">⌘↵</span> (<span class="kbd">Ctrl↵</span>)
+            </td>
+            <td>Résultat sélectionné</td>
+            <td>Ouvrir la fiche (ou dans un nouvel onglet)</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="kbd">ESC</span>
+            </td>
+            <td>Modale, menu, tiroir</td>
+            <td>Fermer le panneau ouvert</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. Données ouvertes & API JSON (pliable pour alléger la lecture) -->
+  <section aria-labelledby="api-title">
+    <details class="doc-card api-details" id="api">
+      <summary id="api-title">
+        <span>Données ouvertes &amp; API JSON (pour scripts et agents IA)</span>
+      </summary>
+      <div class="api-body">
+        <p>
+          Le corpus publié est exposé en lecture seule via des fichiers JSON statiques mis à jour à
+          chaque déploiement, et maintenu en Markdown sur le{' '}
+          <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
+            dépôt GitHub ↗
+          </a>{' '}
+          (<code>AGENTS.md</code>, <code>VERIFICATION.md</code>, <code>CONTRIBUTING.md</code>).
+        </p>
+
+        <div class="api-grid">
+          <a class="api-card" href="/api/corpus.json">
+            <code>/api/corpus.json</code>
+            <span>Catalogue complet des fiches, catégories, métriques et liens GitHub.</span>
+          </a>
+          <a class="api-card" href="/api/needs.json">
+            <code>/api/needs.json</code>
+            <span>Liste priorisée des fiches courtes et penseurs sans œuvre liée.</span>
+          </a>
+          <a class="api-card" href="/api/empreinte.json">
+            <code>/api/empreinte.json</code>
+            <span>Score d’empreinte sur 100 et détail par famille.</span>
+          </a>
+          <a class="api-card" href="/api/graph.json">
+            <code>/api/graph.json</code>
+            <span>Nœuds et arêtes du graphe philosophique complet.</span>
+          </a>
+          <a class="api-card" href="/search-index.json">
+            <code>/search-index.json</code>
+            <span>Index de recherche plein texte utilisé par le site.</span>
+          </a>
+        </div>
+      </div>
+    </details>
+  </section>
+</DocLayout>
+
+<style>
+  .tool-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .tool-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .tool-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .tool-head h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.32rem, 2.3vw, 1.62rem);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .tool-sub {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+
+  .tool-intro {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    max-width: 720px;
+  }
+
+  .tool-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.35rem;
+    padding-top: 0.25rem;
+  }
+
+  .tool-points h3 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+    color: var(--text);
+  }
+
+  .tool-points p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .tool-cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.48rem 0.95rem;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--link);
+    text-decoration: none !important;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .tool-cta:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .tiers-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tier-chip {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.28rem 0.68rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  .tier-chip.tier-major {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    background: var(--accent-soft);
+  }
+
+  .tier-chip.tier-strong {
+    color: #2f6f4e;
+    border-color: color-mix(in srgb, #2f6f4e 30%, transparent);
+    background: var(--badge-collated-bg);
+  }
+
+  :global([data-theme='dark']) .tier-chip.tier-strong {
+    color: #68c493;
+    border-color: color-mix(in srgb, #68c493 30%, transparent);
+  }
+
+  .tier-chip.tier-mid {
+    color: var(--link);
+    border-color: color-mix(in srgb, var(--link) 30%, transparent);
+    background: var(--badge-verified-bg);
+  }
+
+  .tier-chip.tier-low {
+    color: var(--text-muted);
+  }
+
+  .cols-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.25rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .cols-grid code {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .kbd-card {
+    padding: 0 !important;
+    overflow-x: auto;
+  }
+
+  .kbd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .kbd-table th {
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 0.7rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  .kbd-table td {
+    padding: 0.78rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .kbd-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .api-details {
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  .api-details summary {
+    cursor: pointer;
+    padding: 1.05rem 1.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .api-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .api-details summary::after {
+    content: '▾';
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: transform 0.16s ease;
+  }
+
+  .api-details[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .api-body {
+    padding: 0 1.35rem 1.35rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .api-body > p {
+    margin: 1rem 0;
+    font-size: 0.91rem;
+    color: var(--text-muted);
+  }
+
+  .api-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .api-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    text-decoration: none !important;
+    transition: border-color 0.15s ease;
+  }
+
+  .api-card:hover {
+    border-color: var(--accent);
+  }
+
+  .api-card code {
+    font-weight: 600;
+    color: var(--link);
+  }
+
+  .api-card span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 720px) {
+    .tool-points,
+    .cols-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kbd-table th,
+    .kbd-table td {
+      padding: 0.65rem 0.85rem;
+    }
+  }
+</style>

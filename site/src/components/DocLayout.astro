@@ -1,0 +1,342 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getVault } from '../lib/vault';
+
+export type DocPageKey = 'doc-orienter' | 'doc-signes' | 'doc-fiches' | 'doc-outils';
+
+interface Props {
+  pageKey: DocPageKey;
+  title: string;
+  breadcrumbLabel?: string;
+  kicker: string;
+  lead: string;
+  description: string;
+}
+
+const { pageKey, title, breadcrumbLabel, kicker, lead, description } = Astro.props;
+const vault = getVault();
+
+const tabs: Array<{ key: DocPageKey; label: string; href: string }> = [
+  { key: 'doc-orienter', label: 'S’orienter', href: '/documentation/' },
+  { key: 'doc-signes', label: 'Signes & badges', href: '/documentation/signes/' },
+  { key: 'doc-fiches', label: 'Lire une fiche', href: '/documentation/fiches/' },
+  { key: 'doc-outils', label: 'Graphe & outils', href: '/documentation/outils/' },
+];
+
+const pagerByKey: Record<
+  DocPageKey,
+  {
+    prev?: { label: string; href: string };
+    next: { label: string; href: string };
+  }
+> = {
+  'doc-orienter': {
+    next: { label: 'Signes, badges & couleurs', href: '/documentation/signes/' },
+  },
+  'doc-signes': {
+    prev: { label: 'S’orienter sur le site', href: '/documentation/' },
+    next: { label: 'Lire une fiche & citations', href: '/documentation/fiches/' },
+  },
+  'doc-fiches': {
+    prev: { label: 'Signes, badges & couleurs', href: '/documentation/signes/' },
+    next: { label: 'Graphe, Empreinte & outils', href: '/documentation/outils/' },
+  },
+  'doc-outils': {
+    prev: { label: 'Lire une fiche & citations', href: '/documentation/fiches/' },
+    next: { label: 'Contribuer à philo.page', href: '/contribuer/' },
+  },
+};
+
+const pager = pagerByKey[pageKey];
+---
+
+<BaseLayout title={title} description={description} activeNav={pageKey}>
+  <div class="container doc-shell">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a>
+      <span>/</span>
+      {breadcrumbLabel ? (
+        <>
+          <a href="/documentation/">Documentation</a>
+          <span>/</span>
+          <span>{breadcrumbLabel}</span>
+        </>
+      ) : (
+        <span>Documentation</span>
+      )}
+    </nav>
+
+    <header class="doc-header">
+      <div class="doc-eyebrow">
+        <span class="doc-badge">{kicker}</span>
+        {pageKey === 'doc-orienter' && (
+          <span class="doc-meta">
+            {vault.stats.totalEntries} fiches · {vault.stats.totalLinks.toLocaleString('fr-FR')} liens
+          </span>
+        )}
+      </div>
+
+      <h1>{title}</h1>
+      <p class="doc-lead">{lead}</p>
+
+      <nav class="doc-tabs" aria-label="Pages de documentation">
+        {tabs.map((tab) => (
+          <a
+            href={tab.href}
+            class={`doc-tab${tab.key === pageKey ? ' active' : ''}`}
+            aria-current={tab.key === pageKey ? 'page' : undefined}
+          >
+            {tab.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <div class="doc-body">
+      <slot />
+    </div>
+
+    <nav class="doc-pager" aria-label="Navigation entre les chapitres de documentation">
+      <div class="doc-pager-slot">
+        {pager.prev && (
+          <a class="doc-pager-link doc-pager-prev" href={pager.prev.href}>
+            <span class="doc-pager-dir">← Page précédente</span>
+            <span class="doc-pager-title">{pager.prev.label}</span>
+          </a>
+        )}
+      </div>
+      <div class="doc-pager-slot doc-pager-slot-right">
+        <a class="doc-pager-link doc-pager-next" href={pager.next.href}>
+          <span class="doc-pager-dir">Page suivante →</span>
+          <span class="doc-pager-title">{pager.next.label}</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc-shell {
+    max-width: 880px;
+    padding-top: 2.1rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .doc-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.65rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .doc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  .doc-meta {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .doc-header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.05rem, 4.2vw, 2.75rem);
+    line-height: 1.15;
+    margin: 0 0 0.7rem;
+    letter-spacing: -0.015em;
+  }
+
+  .doc-lead {
+    margin: 0 0 1.45rem;
+    max-width: 660px;
+    color: var(--text-muted);
+    font-size: 1.06rem;
+    line-height: 1.65;
+  }
+
+  .doc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .doc-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.44rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+
+  .doc-tab:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .doc-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fffaf3;
+  }
+
+  .doc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    line-height: 1.68;
+  }
+
+  :global(.doc-shell .doc-block-head) {
+    margin-bottom: 1.15rem;
+  }
+
+  :global(.doc-shell .doc-block-head h2) {
+    font-family: var(--font-serif);
+    font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+    line-height: 1.24;
+    margin: 0 0 0.35rem;
+    letter-spacing: -0.01em;
+  }
+
+  :global(.doc-shell .doc-block-head p) {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.97rem;
+    max-width: 660px;
+  }
+
+  :global(.doc-shell .doc-card) {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  :global(.doc-shell .doc-note) {
+    margin: 1rem 0 0;
+    padding: 0.9rem 1.15rem;
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  :global(.doc-shell .doc-note strong) {
+    color: var(--text);
+  }
+
+  :global(.doc-shell code) {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+
+  /* Pager */
+  .doc-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .doc-pager-slot {
+    display: flex;
+  }
+
+  .doc-pager-slot-right {
+    justify-content: flex-end;
+  }
+
+  .doc-pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none !important;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .doc-pager-link:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .doc-pager-next {
+    text-align: right;
+  }
+
+  .doc-pager-dir {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .doc-pager-title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  @media (max-width: 640px) {
+    .doc-shell {
+      padding-top: 1.45rem;
+      padding-bottom: 3.25rem;
+    }
+
+    .doc-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+    }
+
+    .doc-body {
+      gap: 2.35rem;
+    }
+
+    :global(.doc-shell .doc-card) {
+      padding: 1.1rem 1.15rem;
+    }
+
+    .doc-pager {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 2.6rem;
+    }
+
+    .doc-pager-next {
+      text-align: left;
+    }
+  }
+</style>

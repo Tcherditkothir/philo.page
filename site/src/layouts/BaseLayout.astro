@@ -21,6 +21,11 @@ const {
   exactTitle = false,
   canonical,
 } = Astro.props;
+
+const isDocActive =
+  activeNav === 'documentation' ||
+  activeNav.startsWith('doc-') ||
+  activeNav === 'contribuer';
 ---
 
 <!doctype html>
@@ -81,9 +86,79 @@ const {
           <a href="/empreinte/" class={activeNav === 'empreinte' ? 'active' : ''}>
             Empreinte
           </a>
-          <a href="/contribuer/" class={activeNav === 'contribuer' ? 'active' : ''}>
-            Contribuer
-          </a>
+          <div class="nav-dropdown" id="nav-doc-dropdown">
+            <button
+              type="button"
+              class={`nav-dropdown-trigger${isDocActive ? ' active' : ''}`}
+              id="nav-doc-trigger"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="nav-doc-menu"
+            >
+              <span>Documentation</span>
+              <svg class="nav-dropdown-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="2.5 4.5 6 8 9.5 4.5" />
+              </svg>
+            </button>
+            <div class="nav-dropdown-menu" id="nav-doc-menu" role="menu" aria-labelledby="nav-doc-trigger">
+              <a
+                href="/documentation/"
+                role="menuitem"
+                class={`nav-dropdown-item${activeNav === 'doc-orienter' || activeNav === 'documentation' ? ' active' : ''}`}
+              >
+                <span class="nav-dropdown-icon" aria-hidden="true">§</span>
+                <span class="nav-dropdown-text">
+                  <span class="nav-dropdown-title">S’orienter sur le site</span>
+                  <span class="nav-dropdown-desc">Les 7 portes &amp; par où commencer</span>
+                </span>
+              </a>
+              <a
+                href="/documentation/signes/"
+                role="menuitem"
+                class={`nav-dropdown-item${activeNav === 'doc-signes' ? ' active' : ''}`}
+              >
+                <span class="nav-dropdown-icon" aria-hidden="true">◉</span>
+                <span class="nav-dropdown-text">
+                  <span class="nav-dropdown-title">Signes, badges &amp; couleurs</span>
+                  <span class="nav-dropdown-desc">Pastilles, statuts, icônes</span>
+                </span>
+              </a>
+              <a
+                href="/documentation/fiches/"
+                role="menuitem"
+                class={`nav-dropdown-item${activeNav === 'doc-fiches' ? ' active' : ''}`}
+              >
+                <span class="nav-dropdown-icon" aria-hidden="true">¶</span>
+                <span class="nav-dropdown-text">
+                  <span class="nav-dropdown-title">Lire une fiche &amp; citations</span>
+                  <span class="nav-dropdown-desc">Anatomie, collationné, Bekker, Stephanus</span>
+                </span>
+              </a>
+              <a
+                href="/documentation/outils/"
+                role="menuitem"
+                class={`nav-dropdown-item${activeNav === 'doc-outils' ? ' active' : ''}`}
+              >
+                <span class="nav-dropdown-icon" aria-hidden="true">✦</span>
+                <span class="nav-dropdown-text">
+                  <span class="nav-dropdown-title">Graphe, Empreinte &amp; outils</span>
+                  <span class="nav-dropdown-desc">Cartographie, score /100, raccourcis &amp; API</span>
+                </span>
+              </a>
+              <div class="nav-dropdown-sep" role="separator"></div>
+              <a
+                href="/contribuer/"
+                role="menuitem"
+                class={`nav-dropdown-item${activeNav === 'contribuer' ? ' active' : ''}`}
+              >
+                <span class="nav-dropdown-icon" aria-hidden="true">⑂</span>
+                <span class="nav-dropdown-text">
+                  <span class="nav-dropdown-title">Contribuer</span>
+                  <span class="nav-dropdown-desc">Proposer une correction, mode simple &amp; IA</span>
+                </span>
+              </a>
+            </div>
+          </div>
         </nav>
 
         <div class="header-actions">
@@ -147,6 +222,10 @@ const {
                 <span aria-hidden="true">◈</span>
                 <span>Empreinte</span>
               </a>
+              <a href="/documentation/" class={`mobile-nav-link${activeNav === 'documentation' || activeNav.startsWith('doc-') ? ' active' : ''}`}>
+                <span aria-hidden="true">§</span>
+                <span>Documentation</span>
+              </a>
               <a href="/contribuer/" class={`mobile-nav-link${activeNav === 'contribuer' ? ' active' : ''}`}>
                 <span aria-hidden="true">⑂</span>
                 <span>Contribuer</span>
@@ -163,7 +242,16 @@ const {
 
     <footer class="site-footer">
       <p class="footer-credit">
-        <strong>philo.page</strong> — Initié par Jean Chri · Base de connaissances philosophiques maintenue sur{' '}
+        <strong>philo.page</strong> — Initié par{' '}
+        <a
+          class="footer-author-link"
+          href="https://jeanchri.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Jean Chri
+        </a>{' '}
+        · Base de connaissances philosophiques maintenue sur{' '}
         <a
           class="footer-github-link"
           href={GITHUB_REPO_URL}
@@ -184,6 +272,8 @@ const {
         </a>
       </p>
       <nav class="footer-links" aria-label="Liens de pied de page">
+        <a href="/documentation/">Documentation</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
         <a href="/contribuer/">Contribuer (humains &amp; IA)</a>
         <span class="footer-sep" aria-hidden="true">·</span>
         <a href="/empreinte/">Empreinte philo.page</a>
@@ -256,6 +346,54 @@ const {
           );
         }
 
+        // Menu déroulant Documentation
+        const docDropdown = document.getElementById('nav-doc-dropdown');
+        const docTrigger = document.getElementById('nav-doc-trigger');
+        const docMenu = document.getElementById('nav-doc-menu');
+        const docMenuItems = docMenu ? Array.from(docMenu.querySelectorAll('.nav-dropdown-item')) : [];
+
+        function setDocMenuOpen(open) {
+          if (!docDropdown || !docTrigger) return;
+          docDropdown.classList.toggle('is-open', open);
+          docTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        docTrigger?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = docDropdown?.classList.contains('is-open');
+          setDocMenuOpen(!isOpen);
+        });
+
+        docTrigger?.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setDocMenuOpen(true);
+            docMenuItems[0]?.focus();
+          } else if (e.key === 'Escape') {
+            setDocMenuOpen(false);
+          }
+        });
+
+        docMenu?.addEventListener('keydown', (e) => {
+          if (docMenuItems.length === 0) return;
+          const idx = docMenuItems.indexOf(document.activeElement);
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            docMenuItems[(idx + 1) % docMenuItems.length]?.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            docMenuItems[(idx - 1 + docMenuItems.length) % docMenuItems.length]?.focus();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            setDocMenuOpen(false);
+            docTrigger?.focus();
+          }
+        });
+
+        docMenu?.addEventListener('click', (e) => {
+          if (e.target.closest('a')) setDocMenuOpen(false);
+        });
+
         // Menu de navigation mobile
         const siteHeader = document.querySelector('.site-header');
         const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
@@ -263,6 +401,7 @@ const {
 
         function setMobileMenuOpen(open) {
           if (!mobileMenuBtn || !mobileDrawer) return;
+          if (open) setDocMenuOpen(false);
           mobileDrawer.hidden = !open;
           mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
           mobileMenuBtn.setAttribute(
@@ -282,6 +421,9 @@ const {
         });
 
         document.addEventListener('click', (e) => {
+          if (docDropdown?.classList.contains('is-open') && !docDropdown.contains(e.target)) {
+            setDocMenuOpen(false);
+          }
           if (
             mobileMenuBtn?.getAttribute('aria-expanded') === 'true' &&
             !siteHeader?.contains(e.target)
@@ -293,7 +435,7 @@ const {
         window.addEventListener(
           'resize',
           () => {
-            if (window.innerWidth > 900 && mobileMenuBtn?.getAttribute('aria-expanded') === 'true') {
+            if (window.innerWidth > 960 && mobileMenuBtn?.getAttribute('aria-expanded') === 'true') {
               setMobileMenuOpen(false);
             }
           },
@@ -432,6 +574,7 @@ const {
         }
 
         function openModal(initialQuery) {
+          setDocMenuOpen(false);
           setMobileMenuOpen(false);
           modal?.classList.add('open');
           loadIndex();
@@ -465,6 +608,9 @@ const {
         });
 
         document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && docDropdown?.classList.contains('is-open')) {
+            setDocMenuOpen(false);
+          }
           if (e.key === 'Escape' && mobileMenuBtn?.getAttribute('aria-expanded') === 'true') {
             setMobileMenuOpen(false);
           }

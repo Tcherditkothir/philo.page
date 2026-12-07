@@ -1,0 +1,337 @@
+---
+import DocLayout from '../../components/DocLayout.astro';
+import { CATEGORIES, getVault } from '../../lib/vault';
+
+const vault = getVault();
+---
+
+<DocLayout
+  pageKey="doc-orienter"
+  title="S’orienter sur philo.page"
+  kicker="01 / 04 · Navigation"
+  lead="Une encyclopédie structurée en réseau : voici les portes d’entrée, la recherche rapide et la façon de circuler d’une fiche à l’autre."
+  description="S'orienter sur philo.page : les 7 familles du corpus, la recherche instantanée, les parcours guidés et la navigation par liens."
+>
+  <!-- 1. Trois façons simples de démarrer -->
+  <section aria-labelledby="start-title">
+    <div class="doc-block-head">
+      <h2 id="start-title">Trois façons simples de démarrer</h2>
+      <p>Selon que vous cherchez un nom précis, une vue d’ensemble ou un chemin thématique.</p>
+    </div>
+
+    <div class="start-grid">
+      <div class="doc-card start-card">
+        <div class="start-icon" aria-hidden="true">⌕</div>
+        <h3>Recherche instantanée</h3>
+        <p>
+          Ouvrez la barre de recherche partout sur le site avec <span class="kbd">⌘K</span> ou{' '}
+          <span class="kbd">Ctrl+K</span>. Elle ignore les accents et se pilote au clavier.
+        </p>
+        <button type="button" class="start-btn" id="doc-open-search">
+          Ouvrir la recherche ⌕
+        </button>
+      </div>
+
+      <div class="doc-card start-card">
+        <div class="start-icon" aria-hidden="true">✦</div>
+        <h3>Parcours guidés</h3>
+        <p>
+          La page d’accueil propose trois itinéraires prêts à suivre (Antiquité, Esthétique,
+          Éthique &amp; Politique) et une visite guidée en 5 étapes.
+        </p>
+        <a class="start-link" href="/#parcours-section">
+          Voir les parcours →
+        </a>
+      </div>
+
+      <div class="doc-card start-card">
+        <div class="start-icon" aria-hidden="true">⇄</div>
+        <h3>Navigation par filiation</h3>
+        <p>
+          Sur chaque fiche, suivez les liens du texte, la colonne <em>Connexions</em> à gauche ou le
+          bloc <em>Ce qui mène ici</em> en bas de page.
+        </p>
+        <a class="start-link" href="/penseurs/platon/">
+          Exemple : Platon →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Les 7 portes du corpus -->
+  <section aria-labelledby="portes-title">
+    <div class="doc-block-head">
+      <h2 id="portes-title">Les 7 portes du corpus</h2>
+      <p>
+        Toutes les fiches du site sont réparties en sept grandes familles complémentaires, reliées
+        entre elles.
+      </p>
+    </div>
+
+    <div class="cat-two-grid">
+      {CATEGORIES.map((cat) => (
+        <a class="doc-card cat-item" href={`/categorie/${cat.key}/`}>
+          <div class="cat-item-top">
+            <div class="cat-item-name">
+              <span
+                class="cat-dot"
+                style={`background: ${cat.accent}; margin-top: 0;`}
+                aria-hidden="true"
+              ></span>
+              <span>{cat.label}</span>
+            </div>
+            <span class="pill">{vault.byCategory[cat.key].length}</span>
+          </div>
+          <p class="cat-item-desc">{cat.description}</p>
+        </a>
+      ))}
+    </div>
+
+    <p class="doc-note">
+      <strong>À savoir :</strong> sur ordinateur, les 6 premières familles s’affichent dans la barre
+      du haut. Les 7 familles — y compris <a href="/categorie/contemporains/">Auteurs contemporains</a>{' '}
+      — sont accessibles depuis l’accueil, le menu mobile et les filtres du Graphe.
+    </p>
+  </section>
+
+  <!-- 3. Aller plus loin -->
+  <section aria-labelledby="more-title">
+    <div class="doc-block-head">
+      <h2 id="more-title">Continuer le tour d’horizon</h2>
+      <p>Les trois chapitres suivants détaillent les repères visuels, la lecture des fiches et les outils.</p>
+    </div>
+
+    <div class="more-grid">
+      <a class="doc-card more-card" href="/documentation/signes/">
+        <span class="more-num">02</span>
+        <strong>Signes, badges &amp; couleurs</strong>
+        <span>Pastilles de vérification, couleurs des familles et symboles d’interface.</span>
+      </a>
+      <a class="doc-card more-card" href="/documentation/fiches/">
+        <span class="more-num">03</span>
+        <strong>Lire une fiche &amp; citations</strong>
+        <span>Anatomie en 3 colonnes, statuts des citations, Bekker et Stephanus.</span>
+      </a>
+      <a class="doc-card more-card" href="/documentation/outils/">
+        <span class="more-num">04</span>
+        <strong>Graphe, Empreinte &amp; outils</strong>
+        <span>Cartographie WebGL, indice sur 100, raccourcis clavier et API JSON.</span>
+      </a>
+    </div>
+
+    <div class="callout-banner contrib-callout">
+      <div>
+        <h2>Envie de participer ?</h2>
+        <p>
+          Signalez une coquille, suggérez un philosophe ou lancez un agent IA depuis l’espace
+          Contribuer.
+        </p>
+      </div>
+      <a class="contrib-cta" href="/contribuer/">Ouvrir Contribuer →</a>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const btn = document.getElementById('doc-open-search');
+      btn?.addEventListener('click', () => {
+        if (window.__openPhiloSearch) {
+          window.__openPhiloSearch('');
+        }
+      });
+    })();
+  </script>
+</DocLayout>
+
+<style>
+  .start-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .start-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .start-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .start-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.14rem;
+    margin: 0 0 0.4rem;
+    line-height: 1.25;
+  }
+
+  .start-card p {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .start-btn {
+    align-self: flex-start;
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .start-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .start-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .cat-two-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--text);
+    text-decoration: none !important;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cat-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+
+  .cat-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .cat-item-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
+
+  .cat-item-desc {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .more-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-decoration: none !important;
+    color: var(--text);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .more-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .more-num {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .more-card strong {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+
+  .more-card span:last-child {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .contrib-callout {
+    margin-top: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .contrib-callout h2 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    margin: 0 0 0.25rem;
+  }
+
+  .contrib-callout p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    max-width: 540px;
+  }
+
+  .contrib-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.52rem 1rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fffaf3 !important;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+
+  .contrib-cta:hover {
+    filter: brightness(1.08);
+  }
+
+  @media (max-width: 820px) {
+    .start-grid,
+    .cat-two-grid,
+    .more-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,328 @@
+---
+import DocLayout from '../../components/DocLayout.astro';
+---
+
+<DocLayout
+  pageKey="doc-fiches"
+  title="Lire une fiche & ses citations"
+  breadcrumbLabel="Lire une fiche"
+  kicker="03 / 04 · Méthode de lecture"
+  lead="Comment se lit une fiche sur trois colonnes, comment distinguer une citation vérifiée d’un propos rapporté, et que signifient les numéros Bekker ou Stephanus."
+  description="Anatomie d'une fiche philo.page, statuts des citations (collationné, attesté, attribué, paraphrase), notations Stephanus et Bekker, et sources."
+>
+  <!-- 1. Anatomie d'une fiche -->
+  <section aria-labelledby="anatomy-title">
+    <div class="doc-block-head">
+      <h2 id="anatomy-title">L’anatomie d’une fiche en un coup d’œil</h2>
+      <p>Sur écran large, chaque fiche s’organise en trois colonnes complémentaires.</p>
+    </div>
+
+    <div class="anatomy-grid">
+      <div class="doc-card anatomy-col">
+        <span class="anatomy-pos">Colonne gauche</span>
+        <h3>Connexions &amp; Maillage</h3>
+        <p>
+          Rassemble les voisins directs triés par importance, un bouton vers le Graphe centré sur la
+          fiche et trois compteurs :
+        </p>
+        <ul>
+          <li><strong>Liens sortants :</strong> fiches citées par cette page.</li>
+          <li><strong>Rétroliens :</strong> autres fiches qui renvoient ici.</li>
+          <li><strong>Volume :</strong> nombre de mots et de lignes.</li>
+        </ul>
+      </div>
+
+      <div class="doc-card anatomy-col anatomy-center">
+        <span class="anatomy-pos">Colonne centrale</span>
+        <h3>Corps &amp; « Ce qui mène ici »</h3>
+        <p>
+          Présente le chapeau, les badges de vérification, le lien GitHub pour proposer une
+          correction, les idées clés, les citations et les sources.
+        </p>
+        <p style="margin-top: 0.65rem;">
+          Tout en bas, <strong>Ce qui mène ici</strong> liste l’ensemble des rétroliens classés par
+          catégorie.
+        </p>
+      </div>
+
+      <div class="doc-card anatomy-col">
+        <span class="anatomy-pos">Colonne droite</span>
+        <h3>Repères &amp; Sommaire</h3>
+        <p>
+          Regroupe l’encart synthétique (dates, période, courant, édition) et le sommaire cliquable.
+        </p>
+        <p style="margin-top: 0.65rem;">
+          Sur mobile ou tablette étroite, les deux blocs se replient dans le tiroir{' '}
+          <em>Repères &amp; Sommaire ▾</em> au-dessus du texte.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Comment lire les citations -->
+  <section aria-labelledby="citations-title">
+    <div class="doc-block-head">
+      <h2 id="citations-title">Comment lire les citations</h2>
+      <p>
+        Aucune formule célèbre n’est présentée sans statut explicite : on distingue le texte
+        vérifié de la parole rapportée ou de la synthèse.
+      </p>
+    </div>
+
+    <blockquote class="doc-quote-example">
+      « Les racines de l’éducation sont amères, mais ses fruits sont doux. »
+      <footer>— Exemple de statut explicite : <code>(attribué, Diogène Laërce, V, 18)</code></footer>
+    </blockquote>
+
+    <div class="status-grid">
+      <div class="doc-card status-card">
+        <code>collationné</code>
+        <p>
+          Passage comparé caractère par caractère sur une édition primaire ou un imprimé numérisé
+          identifié (édition, page et trace dans le registre de collation).
+        </p>
+      </div>
+
+      <div class="doc-card status-card">
+        <code>attesté</code>
+        <p>
+          Passage authentifié dans une œuvre conservée, accompagné de sa référence canonique exacte
+          (Stephanus, Bekker, livre, chapitre ou fragment).
+        </p>
+      </div>
+
+      <div class="doc-card status-card">
+        <code>(attribué, &lt;source&gt;)</code>
+        <p>
+          Parole ou formule rapportée de seconde main par un témoin ultérieur (ex. Diogène Laërce),
+          distincte d’une citation directe d’œuvre.
+        </p>
+      </div>
+
+      <div class="doc-card status-card">
+        <code>(paraphrase)</code>
+        <p>
+          Reformulation fidèle d’une thèse ou d’un argument, qui ne prétend pas reproduire une
+          phrase mot pour mot.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Notations classiques & sources -->
+  <section aria-labelledby="notations-title">
+    <div class="doc-block-head">
+      <h2 id="notations-title">Notations classiques &amp; sources</h2>
+      <p>Les repères utilisés pour citer un passage indépendamment de la traduction choisie.</p>
+    </div>
+
+    <div class="doc-card notation-card">
+      <dl class="notation-list">
+        <div class="notation-row">
+          <dt>
+            Stephanus <span class="notation-ex">ex. <em>République</em>, VI, 488a</span>
+          </dt>
+          <dd>
+            Pagination universelle des dialogues de <strong>Platon</strong>, issue de l’édition
+            d’Henri Estienne (1578). Permet de retrouver le même passage dans n’importe quelle
+            édition bilingue ou traduction.
+          </dd>
+        </div>
+
+        <div class="notation-row">
+          <dt>
+            Bekker <span class="notation-ex">ex. <em>Politique</em>, I, 1253a</span>
+          </dt>
+          <dd>
+            Pagination universelle du corpus d’<strong>Aristote</strong>, issue de l’édition
+            d’Immanuel Bekker (1831), avec colonne <code>a</code> ou <code>b</code> et numéro de
+            ligne.
+          </dd>
+        </div>
+
+        <div class="notation-row">
+          <dt>
+            <code>fr.</code> · <code>DK</code> · <code>§</code> · <code>liv.</code> · <code>p.</code>
+          </dt>
+          <dd>
+            Respectivement : fragment (souvent la numérotation Diels-Kranz pour les présocratiques),
+            paragraphe, livre et page d’une édition précisée.
+          </dd>
+        </div>
+
+        <div class="notation-row">
+          <dt>
+            Pied <code>Fact-check : AAAA-MM-JJ</code>
+          </dt>
+          <dd>
+            Indique en bas de fiche ce qui a été contrôlé et ce qui reste à vérifier. Lorsque deux
+            sources sérieuses divergent (dates, éditions, attributions), la fiche signale les deux
+            versions sans trancher en silence.
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="doc-note">
+      <strong>Hiérarchie des sources :</strong> les fiches privilégient les textes primaires
+      (Perseus, Gallica / BnF, Internet Archive, Wikisource relu, Remacle) et les ouvrages de
+      référence (<em>Stanford Encyclopedia of Philosophy</em>, IEP, Britannica, Persée, Cairn).
+      Wikipédia seule n’est pas retenue comme source.
+    </p>
+  </section>
+</DocLayout>
+
+<style>
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .anatomy-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .anatomy-center {
+    border-top: 3px solid var(--accent);
+  }
+
+  .anatomy-pos {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .anatomy-col h3 {
+    font-family: var(--font-serif);
+    font-size: 1.14rem;
+    margin: 0 0 0.5rem;
+    line-height: 1.25;
+  }
+
+  .anatomy-col p {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--text-muted);
+    line-height: 1.58;
+  }
+
+  .anatomy-col ul {
+    margin: 0.65rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .anatomy-col li + li {
+    margin-top: 0.3rem;
+  }
+
+  .anatomy-col strong {
+    color: var(--text);
+  }
+
+  .doc-quote-example {
+    margin: 0 0 1.25rem;
+    padding: 1.1rem 1.35rem;
+    border-left: 3px solid var(--accent);
+    background: var(--bg-subtle);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .doc-quote-example footer {
+    margin-top: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .status-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .status-card code {
+    align-self: flex-start;
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.84rem;
+  }
+
+  .status-card p {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--text-muted);
+    line-height: 1.58;
+  }
+
+  .notation-card {
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  .notation-list {
+    margin: 0;
+  }
+
+  .notation-row {
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notation-row:last-child {
+    border-bottom: none;
+  }
+
+  .notation-row dt {
+    font-weight: 600;
+    font-size: 0.96rem;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+
+  .notation-ex {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-left: 0.45rem;
+  }
+
+  .notation-row dd {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 820px) {
+    .anatomy-grid,
+    .status-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notation-row {
+      padding: 1rem 1.15rem;
+    }
+  }
+</style>
