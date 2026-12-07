@@ -143,27 +143,64 @@ import { CATEGORIES } from '../lib/vault';
         <button type="button" id="btn-reset" title="Réinitialiser les filtres">Réinitialiser</button>
       </div>
 
-      <!-- Floating Inspector Card -->
+      <!-- Floating Inspector Card (compact top tab when minimized, full card when expanded) -->
       <aside class="graph-inspector hidden" id="graph-inspector" aria-label="Aperçu du nœud">
-        <div class="gi-head">
-          <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;">
-            <span class="pill" id="gi-cat"></span>
-            <span class="pill pill-collated hidden" id="gi-verif"></span>
-          </div>
-          <button type="button" class="gi-close" id="gi-close" aria-label="Fermer">✕</button>
-        </div>
-        <h2 class="gi-title" id="gi-title"></h2>
-        <p class="gi-excerpt" id="gi-excerpt"></p>
-        <div class="gi-stats" id="gi-stats"></div>
-        <div style="display: flex; gap: 0.45rem;">
-          <a class="gi-open-btn" id="gi-open-btn" href="#" style="flex: 1;">Lire la fiche →</a>
-          <button type="button" class="gi-path-btn" id="gi-path-btn" title="Définir comme départ d'un chemin">
-            Chemin…
+        <div class="gi-mini-bar" id="gi-mini-bar">
+          <button
+            type="button"
+            class="gi-mini-expand"
+            id="gi-mini-expand"
+            aria-label="Agrandir l’aperçu de la fiche"
+            aria-expanded="false"
+          >
+            <span class="cat-dot" id="gi-mini-dot" style="margin-top: 0;" aria-hidden="true"></span>
+            <span class="gi-mini-title" id="gi-mini-title"></span>
+            <span class="gi-mini-meta" id="gi-mini-meta"></span>
+            <svg class="gi-mini-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 6 8 10 12 6" />
+            </svg>
+          </button>
+          <button type="button" class="gi-icon-btn" id="gi-mini-close" aria-label="Fermer" title="Fermer">
+            ✕
           </button>
         </div>
-        <div class="gi-neighbors-wrap">
-          <div class="gc-label" style="margin-bottom: 0.4rem;">Connexions directes</div>
-          <ul class="gi-neighbors" id="gi-neighbors"></ul>
+
+        <div class="gi-full" id="gi-full">
+          <div class="gi-head">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; min-width: 0;">
+              <span class="pill" id="gi-cat"></span>
+              <span class="pill pill-collated" id="gi-verif" hidden></span>
+            </div>
+            <div class="gi-head-actions">
+              <button
+                type="button"
+                class="gi-icon-btn"
+                id="gi-minimize"
+                aria-label="Réduire en onglet flottant"
+                title="Réduire en onglet"
+              >
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <line x1="3" y1="11.5" x2="13" y2="11.5" />
+                </svg>
+              </button>
+              <button type="button" class="gi-icon-btn" id="gi-close" aria-label="Fermer" title="Fermer">
+                ✕
+              </button>
+            </div>
+          </div>
+          <h2 class="gi-title" id="gi-title"></h2>
+          <p class="gi-excerpt" id="gi-excerpt"></p>
+          <div class="gi-stats" id="gi-stats"></div>
+          <div style="display: flex; gap: 0.45rem;">
+            <a class="gi-open-btn" id="gi-open-btn" href="#" style="flex: 1;">Lire la fiche →</a>
+            <button type="button" class="gi-path-btn" id="gi-path-btn" title="Définir comme départ d'un chemin">
+              Chemin…
+            </button>
+          </div>
+          <div class="gi-neighbors-wrap">
+            <div class="gc-label" style="margin-bottom: 0.4rem;">Connexions directes</div>
+            <ul class="gi-neighbors" id="gi-neighbors"></ul>
+          </div>
         </div>
       </aside>
     </div>
@@ -190,111 +227,6 @@ import { CATEGORIES } from '../lib/vault';
     .gc-close-btn,
     .btn-mobile-controls {
       display: none;
-    }
-
-    @media (max-width: 900px) {
-      .graph-workspace {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr;
-        height: calc(100dvh - 53px);
-      }
-
-      .gc-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 55;
-        background: rgba(15, 14, 12, 0.45);
-        backdrop-filter: blur(2px);
-      }
-
-      .gc-backdrop.open {
-        display: block;
-      }
-
-      .graph-controls {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 60;
-        max-height: 78dvh;
-        border-right: none !important;
-        border-top: 1px solid var(--border-strong);
-        border-radius: 16px 16px 0 0;
-        box-shadow: 0 -12px 36px rgba(15, 12, 8, 0.28);
-        padding-bottom: max(1.1rem, env(safe-area-inset-bottom)) !important;
-        transform: translateY(105%);
-        visibility: hidden;
-        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
-      }
-
-      .graph-controls.open {
-        transform: translateY(0);
-        visibility: visible;
-      }
-
-      .gc-close-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 28px;
-        height: 28px;
-        border-radius: 7px;
-        border: 1px solid var(--border);
-        background: var(--bg-subtle);
-        color: var(--text);
-        font-size: 0.85rem;
-        cursor: pointer;
-      }
-
-      .btn-mobile-controls {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        background: var(--accent) !important;
-        color: #fff !important;
-        border-color: var(--accent) !important;
-      }
-
-      .gc-search-wrap input {
-        font-size: 16px;
-      }
-
-      .chrono-banner {
-        top: 0.5rem;
-        left: 0.5rem;
-        right: 0.5rem;
-        grid-template-columns: repeat(7, minmax(68px, 1fr));
-        overflow-x: auto;
-        font-size: 0.65rem;
-        padding: 0.3rem 0.35rem;
-        pointer-events: auto;
-      }
-
-      .graph-toolbar {
-        bottom: max(0.75rem, env(safe-area-inset-bottom));
-        left: 0.65rem;
-        right: 0.65rem;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 0.25rem;
-      }
-
-      .graph-toolbar button {
-        font-size: 0.78rem;
-        padding: 0.36rem 0.55rem;
-      }
-
-      .graph-inspector {
-        top: auto;
-        right: 0.65rem;
-        left: 0.65rem;
-        bottom: max(0.65rem, env(safe-area-inset-bottom));
-        width: auto;
-        max-height: 54dvh;
-        z-index: 25;
-        padding: 0.85rem 0.95rem;
-      }
     }
 
     .graph-controls {
@@ -602,19 +534,96 @@ import { CATEGORIES } from '../lib/vault';
       width: min(325px, calc(100% - 2rem));
       max-height: calc(100% - 2rem);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: color-mix(in srgb, var(--bg-elevated) 96%, transparent);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border-strong);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1rem 1.1rem;
       box-shadow: var(--shadow-md);
+      transition: border-radius 0.18s ease, padding 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .graph-inspector.hidden {
+      display: none;
+    }
+
+    .graph-inspector [hidden] {
+      display: none !important;
+    }
+
+    .graph-inspector.is-minimized {
+      padding: 0.32rem 0.42rem 0.32rem 0.55rem;
+      border-radius: 999px;
+      overflow: hidden;
+      max-height: none;
+    }
+
+    .gi-mini-bar {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .graph-inspector.is-minimized .gi-mini-bar {
+      display: flex;
+    }
+
+    .gi-full {
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
     }
 
-    .graph-inspector.hidden {
+    .graph-inspector.is-minimized .gi-full {
       display: none;
+    }
+
+    .gi-mini-expand {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.28rem 0.35rem;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 999px;
+    }
+
+    .gi-mini-expand:hover {
+      background: color-mix(in srgb, var(--bg-subtle) 75%, transparent);
+    }
+
+    .gi-mini-title {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .gi-mini-meta {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .gi-mini-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .gi-head {
@@ -624,18 +633,40 @@ import { CATEGORIES } from '../lib/vault';
       gap: 0.5rem;
     }
 
-    .gi-close {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.95rem;
-      padding: 0.1rem 0.35rem;
-      border-radius: 5px;
+    .gi-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      flex-shrink: 0;
     }
 
-    .gi-close:hover {
+    .gi-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
       background: var(--bg-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      line-height: 1;
+      padding: 0;
+      border-radius: 7px;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .graph-inspector.is-minimized .gi-icon-btn {
+      border-radius: 999px;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .gi-icon-btn:hover {
+      background: var(--bg);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
@@ -697,29 +728,148 @@ import { CATEGORIES } from '../lib/vault';
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.28rem;
+      gap: 0.25rem;
       max-height: 205px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .gi-neighbors button {
+    .gi-neighbors :global(button) {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.48rem;
       width: 100%;
       text-align: left;
       background: transparent;
       border: none;
-      padding: 0.22rem 0.35rem;
-      border-radius: 6px;
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 0.34rem 0.45rem;
+      border-radius: 7px;
       color: var(--text);
-      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      line-height: 1.35;
       cursor: pointer;
     }
 
-    .gi-neighbors button:hover {
+    .gi-neighbors :global(button:hover) {
       background: var(--bg-subtle);
       color: var(--accent);
+    }
+
+    .graph-stage.has-chrono .graph-inspector {
+      top: 3.1rem;
+    }
+
+    @media (max-width: 900px) {
+      .graph-workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+        height: calc(100dvh - 53px);
+      }
+
+      .gc-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(15, 14, 12, 0.45);
+        backdrop-filter: blur(2px);
+      }
+
+      .gc-backdrop.open {
+        display: block;
+      }
+
+      .graph-controls {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        max-height: 78dvh;
+        border-right: none !important;
+        border-top: 1px solid var(--border-strong);
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -12px 36px rgba(15, 12, 8, 0.28);
+        padding-bottom: max(1.1rem, env(safe-area-inset-bottom)) !important;
+        transform: translateY(105%);
+        visibility: hidden;
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
+      }
+
+      .graph-controls.open {
+        transform: translateY(0);
+        visibility: visible;
+      }
+
+      .gc-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg-subtle);
+        color: var(--text);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .btn-mobile-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: var(--accent) !important;
+        color: #fff !important;
+        border-color: var(--accent) !important;
+      }
+
+      .gc-search-wrap input {
+        font-size: 16px;
+      }
+
+      .chrono-banner {
+        top: 0.5rem;
+        left: 0.5rem;
+        right: 0.5rem;
+        grid-template-columns: repeat(7, minmax(68px, 1fr));
+        overflow-x: auto;
+        font-size: 0.65rem;
+        padding: 0.3rem 0.35rem;
+        pointer-events: auto;
+      }
+
+      .graph-toolbar {
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
+        left: 0.65rem;
+        right: 0.65rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      .graph-toolbar button {
+        font-size: 0.78rem;
+        padding: 0.36rem 0.55rem;
+      }
+
+      .graph-inspector {
+        top: 0.65rem;
+        left: 0.65rem;
+        right: 0.65rem;
+        bottom: auto;
+        width: auto;
+        max-height: calc(100% - 5.2rem);
+        z-index: 25;
+        padding: 0.9rem 1rem;
+      }
+
+      .graph-stage.has-chrono .graph-inspector {
+        top: 2.75rem;
+        max-height: calc(100% - 7.3rem);
+      }
     }
   </style>
 
@@ -1090,7 +1240,10 @@ import { CATEGORIES } from '../lib/vault';
 
       function animateLayout(targetMode: 'fa2' | 'chronology' | 'clusters') {
         const chronoBanner = document.getElementById('chrono-banner')!;
-        chronoBanner.classList.toggle('hidden', targetMode !== 'chronology');
+        const stageEl = document.getElementById('graph-stage');
+        const showChrono = targetMode === 'chronology';
+        chronoBanner.classList.toggle('hidden', !showChrono);
+        stageEl?.classList.toggle('has-chrono', showChrono);
 
         const startPos = new Map<string, { x: number; y: number }>();
         graph.forEachNode((id, attrs) => startPos.set(id, { x: attrs.x, y: attrs.y }));
@@ -1114,8 +1267,14 @@ import { CATEGORIES } from '../lib/vault';
         requestAnimationFrame(step);
       }
 
-      // Inspector
+      // Inspector (single active floating tab / expandable card)
       const inspector = document.getElementById('graph-inspector')!;
+      const giMiniExpand = document.getElementById('gi-mini-expand')!;
+      const giMiniDot = document.getElementById('gi-mini-dot')!;
+      const giMiniTitle = document.getElementById('gi-mini-title')!;
+      const giMiniMeta = document.getElementById('gi-mini-meta')!;
+      const giMiniClose = document.getElementById('gi-mini-close')!;
+      const giMinimize = document.getElementById('gi-minimize')!;
       const giCat = document.getElementById('gi-cat')!;
       const giVerif = document.getElementById('gi-verif')!;
       const giTitle = document.getElementById('gi-title')!;
@@ -1126,28 +1285,51 @@ import { CATEGORIES } from '../lib/vault';
       const giNeighbors = document.getElementById('gi-neighbors')!;
       const focusHint = document.getElementById('focus-hint')!;
 
-      function focusNode(id: string | null, animate = true) {
+      function setInspectorMinimized(minimized: boolean) {
+        inspector.classList.toggle('is-minimized', minimized);
+        giMiniExpand.setAttribute('aria-expanded', minimized ? 'false' : 'true');
+        if (!minimized) inspector.scrollTop = 0;
+      }
+
+      giMiniExpand.addEventListener('click', () => setInspectorMinimized(false));
+      giMinimize.addEventListener('click', () => setInspectorMinimized(true));
+      giMiniClose.addEventListener('click', () => focusNode(null, false));
+
+      function focusNode(
+        id: string | null,
+        animate = true,
+        opts: { startMinimized?: boolean } = {}
+      ) {
         selectedNodeId = id;
         recomputeFocusSet();
         updateCounter();
 
         if (!id || !graph.hasNode(id)) {
           inspector.classList.add('hidden');
+          inspector.classList.remove('is-minimized');
           focusHint.textContent = 'Cliquez un nœud pour explorer son voisinage.';
           renderer.refresh();
           return;
         }
 
         const raw = graph.getNodeAttribute(id, 'raw') as RawNode;
+        giMiniDot.style.background = raw.color;
+        giMiniTitle.textContent = raw.title;
+        giMiniMeta.textContent = `${raw.degree} lien${raw.degree > 1 ? 's' : ''}`;
+
         giCat.textContent = raw.categoryLabel;
         if (raw.verificationStatus === 'collated') {
           giVerif.textContent = '✓ Collationné';
           giVerif.className = 'pill pill-collated';
+          giVerif.hidden = false;
         } else if (raw.verificationStatus === 'verified') {
           giVerif.textContent = '✓ Sourcé';
           giVerif.className = 'pill pill-verified';
+          giVerif.hidden = false;
         } else {
-          giVerif.className = 'pill hidden';
+          giVerif.textContent = '';
+          giVerif.className = 'pill';
+          giVerif.hidden = true;
         }
 
         giTitle.textContent = raw.title;
@@ -1167,11 +1349,16 @@ import { CATEGORIES } from '../lib/vault';
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.innerHTML = `<span class="cat-dot" style="background:${nb.color};margin-top:0;"></span><span>${nb.title}</span>`;
-          btn.addEventListener('click', () => focusNode(nb.id, true));
+          btn.addEventListener('click', () =>
+            focusNode(nb.id, true, { startMinimized: false })
+          );
           li.appendChild(btn);
           giNeighbors.appendChild(li);
         }
 
+        const shouldMinimize =
+          opts.startMinimized !== undefined ? opts.startMinimized : window.innerWidth <= 900;
+        setInspectorMinimized(shouldMinimize);
         inspector.classList.remove('hidden');
         renderer.refresh();
 
