@@ -80,7 +80,7 @@ quality_gate.py  →  PORTE OUVERTE (8/8)
 
 ## File immédiate
 
-1. **`philo.page` — mise en ligne** : passer `soloofboom/Philo` en public, activer GitHub Pages
+1. **`philo.page` — mise en ligne** : passer `auxtempspossibles/philo.page` en public, activer GitHub Pages
    (source : GitHub Actions), configurer le DNS vers GitHub Pages. Voir
    [`PLAN/roadmap/01`](./PLAN/roadmap/01_mise_en_ligne_github_pages.md).
 2. **Nomenclature des œuvres** — 85 dossiers de `D_Oeuvres/` sur 95 finissent par le nom de

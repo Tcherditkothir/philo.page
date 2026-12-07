@@ -46,7 +46,7 @@ Chaque PR est vérifiée automatiquement par `.github/workflows/quality.yml` sur
 
 1. **Forker et cloner le dépôt** :
    ```bash
-   gh repo fork soloofboom/Philo --clone
+   gh repo fork auxtempspossibles/philo.page --clone
    cd Philo
    ```
 2. **Créer une branche dédiée** :

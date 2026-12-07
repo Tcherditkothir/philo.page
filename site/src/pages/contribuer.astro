@@ -78,12 +78,12 @@ Format et maillage du coffre :
 ================================================================
 4. DÉPOSER SUR GITHUB (Fork → Branche → Pull Request)
 ================================================================
-Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
+Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède ainsi :
 
 1. Forker et cloner le dépôt :
-   gh repo fork soloofboom/Philo --clone
+   gh repo fork auxtempspossibles/philo.page --clone
    cd Philo
-   (Sans gh CLI : forker sur github.com/soloofboom/Philo puis git clone de ton fork.)
+   (Sans gh CLI : forker sur github.com/auxtempspossibles/philo.page puis git clone de ton fork.)
 
 2. Créer une branche dédiée au sujet :
    git checkout -b contrib/<nom-du-sujet>
@@ -98,8 +98,8 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
 5. Pousser ta branche sur ton fork :
    git push -u origin contrib/<nom-du-sujet>
 
-6. Ouvrir la Pull Request vers soloofboom/Philo (branche main) en remplissant .github/PULL_REQUEST_TEMPLATE.md (type, modèle/agent IA utilisé, éditions et URLs réellement consultées, statut des citations, résultat de quality_gate.py) :
-   gh pr create --repo soloofboom/Philo --base main --title "Creusement : <Nom>" --body "..."
+6. Ouvrir la Pull Request vers auxtempspossibles/philo.page (branche main) en remplissant .github/PULL_REQUEST_TEMPLATE.md (type, modèle/agent IA utilisé, éditions et URLs réellement consultées, statut des citations, résultat de quality_gate.py) :
+   gh pr create --repo auxtempspossibles/philo.page --base main --title "Creusement : <Nom>" --body "..."
    (Ou via le bouton « Compare & pull request » sur GitHub.)
 
 7. Vérifier que le workflow GitHub Actions (quality.yml) passe au vert sur la PR.`;
@@ -892,12 +892,12 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
           `================================================================`,
           `4. DÉPOSER SUR GITHUB (Fork → Branche → Pull Request)`,
           `================================================================`,
-          `Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :`,
+          `Ne pousse JAMAIS directement sur main de auxtempspossibles/philo.page. Procède ainsi :`,
           ``,
           `1. Forker et cloner le dépôt :`,
-          `   gh repo fork soloofboom/Philo --clone`,
+          `   gh repo fork auxtempspossibles/philo.page --clone`,
           `   cd Philo`,
-          `   (Sans gh CLI : forker sur github.com/soloofboom/Philo puis git clone de ton fork.)`,
+          `   (Sans gh CLI : forker sur github.com/auxtempspossibles/philo.page puis git clone de ton fork.)`,
           ``,
           `2. Créer une branche dédiée au sujet :`,
           `   git checkout -b ${branchName}`,
@@ -912,8 +912,8 @@ Ne pousse JAMAIS directement sur main de soloofboom/Philo. Procède ainsi :
           `5. Pousser ta branche sur ton fork :`,
           `   git push -u origin ${branchName}`,
           ``,
-          `6. Ouvrir la Pull Request vers soloofboom/Philo (branche main) en remplissant .github/PULL_REQUEST_TEMPLATE.md (type, modèle/agent IA utilisé, éditions et URLs réellement consultées, statut des citations, résultat de quality_gate.py) :`,
-          `   gh pr create --repo soloofboom/Philo --base main --title "${m.commitPrefix} : ${subjectPlaceholder}" --body "..."`,
+          `6. Ouvrir la Pull Request vers auxtempspossibles/philo.page (branche main) en remplissant .github/PULL_REQUEST_TEMPLATE.md (type, modèle/agent IA utilisé, éditions et URLs réellement consultées, statut des citations, résultat de quality_gate.py) :`,
+          `   gh pr create --repo auxtempspossibles/philo.page --base main --title "${m.commitPrefix} : ${subjectPlaceholder}" --body "..."`,
           `   (Ou via le bouton « Compare & pull request » sur GitHub.)`,
           ``,
           `7. Vérifier que le workflow GitHub Actions (quality.yml) passe au vert sur la PR.`,

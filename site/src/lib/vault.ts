@@ -98,7 +98,7 @@ for (const cat of CATEGORIES) {
   }
 }
 
-export const GITHUB_REPO_URL = 'https://github.com/soloofboom/Philo';
+export const GITHUB_REPO_URL = 'https://github.com/auxtempspossibles/philo.page';
 
 export interface TocItem {
   depth: number;

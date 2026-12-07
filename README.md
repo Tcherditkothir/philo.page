@@ -1,6 +1,6 @@
 # Philo — Base de connaissances philosophique (`philo.page`)
 
-[![Porte de qualité](https://github.com/soloofboom/Philo/actions/workflows/quality.yml/badge.svg)](https://github.com/soloofboom/Philo/actions/workflows/quality.yml)
+[![Porte de qualité](https://github.com/auxtempspossibles/philo.page/actions/workflows/quality.yml/badge.svg)](https://github.com/auxtempspossibles/philo.page/actions/workflows/quality.yml)
 
 **Philo** est un coffre open-source de fiches philosophiques en Markdown (compatible Obsidian et publié sur **[philo.page](https://philo.page)**) : reliées entre elles par wikilinks `[[...]]`, sourcées, et vérifiées en continu par une porte de qualité automatisée.
 
