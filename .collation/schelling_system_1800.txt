@@ -1,0 +1,72 @@
+# source : https://archive.org/details/bub_gb_pNcAAAAAcAAJ_2
+# imprimé : F. W. J. Schelling, System des transcendentalen Idealismus, Tübingen, J. G. Cotta, 1800
+#           (exemplaire Bayer. Staatsbibliothek, numérisation Google / Internet Archive, CC-PD-M)
+# texte : OCR Internet Archive (_djvu.txt, _djvu.xml) corrigé sur l'image ; la collation mot à mot
+#         des 18 passages date du 2026-11-25 (fiche d'œuvre, chaque folio relu sur l'image). Le
+#         2026-12-06, les scans ont été rouverts avec scripts/ia_page.py pour contrôler le folio et
+#         la place des passages — pas pour re-collationner lettre à lettre : aucune graphie n'a été
+#         modifiée sur une lecture nouvelle (f. 51 : coupure `[…]` → `…` seulement).
+# graphie : celle de la fiche d'œuvre — ſ transcrit s, sauf muſs (f. 444 et 484, relu sur l'image) ;
+#           ß conservé là où l'imprimé le compose (f. 475 : daß, Bewußtlose, Bewußten). Les coupures
+#           de citation sont notées « … » ; une seule est interne (f. 51), les autres sont des fins
+#           de passage.
+# repères : @@PAGE n@@ = folio imprimé, lu sur l'image. Le corps est paginé 1–485 : folio = page du
+#           volume. Seule exception, la Vorrede, f. VI romain sans folio arabe : son repère vaut 11,
+#           la page scannée (décalage scan − folio = 21, vérifié sur les vingt pages de corps citées).
+# non inclus : le f. 475, transcrit dans .collation/schelling_organon_1800.txt (cité aussi par
+#           C_Philosophes/Schelling.md) — une seule transcription par page.
+# usage : collation des citations de
+#         D_Oeuvres/System_des_transzendentalen_Idealismus_Schelling/System_des_transzendentalen_Idealismus_Schelling.md
+
+@@PAGE 1@@
+Alles Wissen beruht auf der Uebereinstimmung eines Objectiven mit einem Subjectiven. — Denn man weiss nur das Wahre; die Wahrheit aber wird allgemein in die Uebereinstimmung der Vorstellungen mit ihren Gegenständen gesetzt.
+
+Wir können den Inbegriff alles blos Objectiven in unserm Wissen Natur nennen; der Inbegriff alles Subjectiven dagegen heisse das Ich, oder die Intelligenz.
+
+@@PAGE 5@@
+B. Oder das Subjective wird zum Ersten gemacht, und die Aufgabe ist die: wie ein Objectives hinzukomme, das mit ihm übereinstimmt?
+
+@@PAGE 6@@
+Das Objective zum Ersten zu machen, und das Subjective daraus abzuleiten, ist, wie so eben gezeigt worden, Aufgabe der Natur-Philosophie. Wenn es also eine Transcendental-Philosophie giebt, so bleibt ihr nur die entgegengesetzte Richtung übrig, vom Subjectiven als vom Ersten und Absoluten auszugehen, und das Objective aus ihm entstehen zu lassen.
+
+@@PAGE 11@@
+Der Zweck des gegenwärtigen Werks ist nun eben dieser, den transcendentalen Idealismus zu dem zu erweitern, was er wirklich seyn soll, nämlich zu einem System des gesammten Wissens, also den Beweis jenes Systems nicht blos im Allgemeinen, sondern durch die That selbst zu führen
+
+@@PAGE 19@@
+Die objective Welt ist nur die ursprüngliche, noch bewusstlose Poësie des Geistes; das allgemeine Organon der Philosophie—und der Schlussstein ihres ganzen Gewölbes—die Philosophie der Kunst.
+
+@@PAGE 36@@
+Die Analysis A=A setzt die Synthesis A voraus.
+
+@@PAGE 46@@
+Es ist hier also jene ursprüngliche Identität des Denkens und des Objects, des Erscheinens und Seyns, die wir suchten, und die sonst nirgends angetroffen wird. Das Ich ist gar nicht vor jenem Act, wodurch das Denken sich selbst zum Object wird, es ist also selbst nichts anders, als das sich Object werdende Denken, und sonach absolut nichts ausser dem Denken.
+
+@@PAGE 49@@
+Unbedingt heisst, was schlechterdings nicht zum Ding, zur Sache werden kann. Das erste Problem der Philosophie lässt sich also auch so ausdrücken: etwas zu finden, was schlechterdings nicht als Ding gedacht werden kann. Aber ein solches ist nur das Ich, und umgekehrt, das Ich ist, was an sich nichtobjectiv ist.
+
+@@PAGE 51@@
+Die intellectuelle Anschauung ist das Organ alles transcendentalen Denkens. … Das transscendentale Philosophiren muss also beständig begleitet seyn von der intellectuellen Anschauung: alles vorgebliche Nichtverstehen jenes Philosophirens hat seinen Grund nicht in seiner eigenen Unverständlichkeit, sondern in dem Mangel des Organs, mit dem es aufgefasst werden muss.
+
+@@PAGE 310@@
+Die Intelligenz erhebt sich durch eine absolute Handlung über alles Objective.
+
+@@PAGE 435@@
+so werden wir die Spur dieser ewigen und unveränderlichen Identität am ehesten in der Gesetzmäßigkeit finden, welche als das Gewebe einer unbekannten Hand durch das freye Spiel der Willkühr in der Geschichte sich hindurchzieht.
+
+@@PAGE 444@@
+Ein solches Product muſs die Natur seyn, und diefs eben ist das Princip aller Teleologie, in welcher allein die Auflösung des gegebenen Problems gesucht werden kann.
+
+@@PAGE 463@@
+Das Kunstwerk reflectirt uns die Identität der bewussten und der bewusstlosen Thätigkeit. Aber der Gegensatz dieser beyden ist ein unendlicher, und er wird aufgehoben ohne alles Zuthun der Freyheit. Der Grundcharakter des Kunstwerks ist also eine bewusstlose Unendlichkeit.
+
+@@PAGE 474@@
+Es ist nichts ein Kunstwerk, was nicht ein Unendliches unmittelbar oder wenigstens im Reflex darstellt.
+
+@@PAGE 476@@
+Wir schließen daher mit der folgenden Bemerkung. — Ein System ist vollendet, wenn es in seinen Anfangspunct zurückgeführt ist. Aber eben diefs ist der Fall mit unserem System.
+
+@@PAGE 480@@
+Die Philosophie erreicht zwar das Höchste, aber sie bringt bis zu diesem Punct nur gleichsam ein Bruchstück des Menschen. Die Kunst bringt den ganzen Menschen, wie er ist, dahin, nämlich zur Erkenntniss des Höchsten, und darauf beruht der ewige Unterschied, und das Wunder der Kunst.
+
+@@PAGE 484@@
+dafs obgleich die Natur bis zu diesem Punct der Intelligenz völlig gleich ist, und dieselben Potenzen mit ihr durchläuft, die Freyheit doch, wenn sie ist, (dafs sie aber ist, lässt sich theoretisch nicht beweisen), über der Natur, (natura prior) seyn muſs.
