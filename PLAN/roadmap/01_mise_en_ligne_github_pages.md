@@ -15,9 +15,9 @@ Bonne nouvelle : **le site build déjà à 100 % sur GitHub Actions.**
 | Build Astro (`site/`) + `quality_gate.py` | **AU VERT** (run `46750992581` sur `ff02435` : job `Build Astro (philo.page)` passé sur `ubuntu-latest`, artefact `github-pages` généré) | Aucune — prêt à déployer |
 | `.github/workflows/quality.yml` | **FAIT** (`bc22fc4`) : basculé sur `runs-on: ubuntu-latest` | Vérifié au vert sur `ubuntu-latest` |
 | Licence (`LICENSE`) | **FAIT** (`bc22fc4`) : CC BY-SA 4.0 + MIT | Ajoutée à la racine |
-| Visibilité du dépôt `soloofboom/Philo` | À passer en **public** | Nécessaire pour GitHub Pages gratuit et `ubuntu-latest` illimité |
-| GitHub Pages (`soloofboom/Philo`) | Non activé (`GET /repos/soloofboom/Philo/pages` → HTTP `404`) | Activer GitHub Pages avec source **GitHub Actions** |
-| DNS de `philo.page` | À pointer vers GitHub Pages | Enregistrements `A` GitHub Pages + `CNAME` `www` → `soloofboom.github.io` |
+| Visibilité du dépôt `auxtempspossibles/philo.page` | À passer en **public** | Nécessaire pour GitHub Pages gratuit et `ubuntu-latest` illimité |
+| GitHub Pages (`auxtempspossibles/philo.page`) | Non activé (`GET /repos/auxtempspossibles/philo.page/pages` → HTTP `404`) | Activer GitHub Pages avec source **GitHub Actions** |
+| DNS de `philo.page` | À pointer vers GitHub Pages | Enregistrements `A` GitHub Pages + `CNAME` `www` → `auxtempspossibles.github.io` |
 | `site/public/CNAME` & `site/astro.config.mjs` | Déjà configurés (`philo.page` et `site: 'https://philo.page'`) | Aucune |
 
 ---
@@ -37,8 +37,8 @@ Bonne nouvelle : **le site build déjà à 100 % sur GitHub Actions.**
 - [ ] Committer et pousser ces ajustements sur `main` ; vérifier que `Qualité du coffre` passe au vert sur `ubuntu-latest`.
 
 ### Étape 3 — Passer le dépôt en public & activer GitHub Pages
-- [ ] Passer `soloofboom/Philo` en **Public** (`Settings → General → Danger Zone → Change visibility` ou `gh repo edit soloofboom/Philo --visibility public`).
-- [ ] Renseigner la homepage du dépôt : `https://philo.page` (`gh repo edit soloofboom/Philo --homepage https://philo.page`).
+- [ ] Passer `auxtempspossibles/philo.page` en **Public** (`Settings → General → Danger Zone → Change visibility` ou `gh repo edit auxtempspossibles/philo.page --visibility public`).
+- [ ] Renseigner la homepage du dépôt : `https://philo.page` (`gh repo edit auxtempspossibles/philo.page --homepage https://philo.page`).
 - [ ] Activer **GitHub Pages** : `Settings → Pages → Build and deployment → Source : GitHub Actions`.
 - [ ] Relancer le workflow `Déployer philo.page (GitHub Pages)` (`gh workflow run deploy-site.yml`).
 - [ ] Vérifier que le job `Publier sur philo.page` passe au vert.
@@ -47,7 +47,7 @@ Bonne nouvelle : **le site build déjà à 100 % sur GitHub Actions.**
 Dans la zone DNS de `philo.page`, configurer les enregistrements GitHub Pages standards (voir la [documentation GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)) :
 
 - 4 enregistrements `A` (apex `@`) vers les IPs GitHub Pages officielles (`185.199.108.153` à `.111.153`)
-- 1 enregistrement `CNAME` `www` → `soloofboom.github.io.`
+- 1 enregistrement `CNAME` `www` → `auxtempspossibles.github.io.`
 
 - [ ] Vérifier la propagation DNS (`dig +short A philo.page`).
 - [ ] Dans `Settings → Pages`, confirmer `Custom domain : philo.page` puis cocher **Enforce HTTPS** dès que le certificat Let's Encrypt est émis (généralement 5 à 30 min après la propagation DNS).

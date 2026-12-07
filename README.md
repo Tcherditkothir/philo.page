@@ -7,6 +7,7 @@
 - **Table des matières complète** : [`INDEX.md`](./INDEX.md) *(générée automatiquement par [`scripts/build_index.py`](./scripts/build_index.py))*
 - **Périmètre actuel** : **7 périodes** · **8 traditions** · **11 disciplines** · **154 fiches de penseur** (`145` dans `C_Philosophes/` + `9` dans `F_Auteurs_Contemporains/`) · **95 œuvres** · **104 concepts**
 - **Contribuer (humains & agents IA)** : [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`AGENTS.md`](./AGENTS.md) · [`VERIFICATION.md`](./VERIFICATION.md)
+- **Initiateur & direction** : **Jean Chri** ([auxtempspossibles](https://github.com/auxtempspossibles))
 - **Licences** : [`LICENSE`](./LICENSE) — **CC BY-SA 4.0** pour le contenu philosophique · **MIT** pour `scripts/` et `site/`
 
 ---

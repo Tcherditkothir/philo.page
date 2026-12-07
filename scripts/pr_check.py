@@ -124,7 +124,7 @@ RAW_FOLDER_LINK_LABEL_RE = re.compile(
     r"(?<!\[)\[(`?(?:\.\./)+(?:0[1-7]_|[A-F]_)?[^\]\n]+|`?(?:0[1-7]_|[A-F]_)[A-Za-z_]+/[^\]\n]*)\]\("
 )
 
-UA = "philo-page-quality-gate/1.0 (+https://github.com/soloofboom/Philo)"
+UA = "philo-page-quality-gate/1.0 (+https://github.com/auxtempspossibles/philo.page)"
 
 
 def normalize_url(u):
