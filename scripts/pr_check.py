@@ -11,7 +11,10 @@ ce script impose le standard complet sur toute fiche créée ou substantiellemen
   4. Maillage interne minimal (>= 3 wikilinks `[[...]]` dont >= 1 hub)
   5. Citations en bloc (`>`) avec locus précis ou statut explicite ; interdiction
      d'annoncer « collationné » sans entrée vérifiée dans `.collation/SOURCES.json`
-  6. Option `--check-urls` : vérification HTTP des URLs (bloque 404/410/DNS inexistant,
+  6. Propreté éditoriale publique : aucun encart de gestion interne du coffre
+     (`Note d'œuvre`, `Note de concept`, `pas de duplication`, `vivent dans ...`),
+     aucune section `## À compléter`, aucun libellé de lien brut (`[../C_Philosophes/...]`)
+  7. Option `--check-urls` : vérification HTTP des URLs (bloque 404/410/DNS inexistant,
      avertit sur 403/429/timeout anti-bot)
 
 Exemption intelligente en mode `--changed` :
@@ -106,6 +109,20 @@ CITATION_LOCUS_RE = re.compile(
     re.IGNORECASE,
 )
 COLLATION_CLAIM_RE = re.compile(r"(?<!non\s)(?<!pas\s)\bcollationn[ée]e?s?\b", re.IGNORECASE)
+
+# Propreté éditoriale publique (zéro « cuisine interne » sur les fiches créées/modifiées)
+INTERNAL_CALLOUT_RE = re.compile(
+    r"^>\s*(?:\*\*(?:Note|Fiche)\s+(?:de\s+|d['’])(?:concept|œuvre|oeuvre|discipline|période|courant|tradition)\*\*"
+    r"|.*(?:pas\s+de\s+duplication"
+    r"|(?:vivent|vit)\s+dans\s+[^\n]*(?:C_Philosophes|D_Oeuvres|E_Concepts|B_Disciplines|A_Grege_Traditions)"
+    r"|Convention\s+du\s+projet"
+    r"|Convention\s*:\s*tout\s+penseur\s+déjà\s+fiché))",
+    re.IGNORECASE,
+)
+INTERNAL_TODO_HEADING_RE = re.compile(r"^##\s+À\s+compléter\b", re.IGNORECASE)
+RAW_FOLDER_LINK_LABEL_RE = re.compile(
+    r"(?<!\[)\[(`?(?:\.\./)+(?:0[1-7]_|[A-F]_)?[^\]\n]+|`?(?:0[1-7]_|[A-F]_)[A-Za-z_]+/[^\]\n]*)\]\("
+)
 
 UA = "philo-page-quality-gate/1.0 (+https://github.com/soloofboom/Philo)"
 
@@ -264,6 +281,32 @@ def check_citations_strict(rel, text, collated_fiches):
     return erreurs
 
 
+def check_public_cleanliness(rel, text):
+    """Refuse la « cuisine interne » du coffre dans les fiches créées ou modifiées."""
+    erreurs = []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if INTERNAL_CALLOUT_RE.search(line):
+            erreurs.append((
+                rel, lineno,
+                "encart interne du coffre interdit dans une fiche publique "
+                "(supprimer « Note de concept/œuvre », « vivent dans … », « pas de duplication »)",
+            ))
+        if INTERNAL_TODO_HEADING_RE.search(line):
+            erreurs.append((
+                rel, lineno,
+                "section interne '## À compléter' interdite dans une fiche publique "
+                "(consigner les chantiers ouverts dans PLAN.md ou sur GitHub Issues)",
+            ))
+        for m in RAW_FOLDER_LINK_LABEL_RE.finditer(line):
+            label = m.group(1)
+            erreurs.append((
+                rel, lineno,
+                f"libellé de lien brut exposant l'arborescence ({label}) : "
+                "utiliser un wikilink avec libellé humain [[Dossier/Fiche|Libellé]]",
+            ))
+    return erreurs
+
+
 def check_fiche_full(rel, check_urls=False, collated_fiches=None, url_cache=None):
     kind = classify_fiche(rel)
     if not kind:
@@ -350,7 +393,10 @@ def check_fiche_full(rel, check_urls=False, collated_fiches=None, url_cache=None
     # 6. Citations strictes + cohérence collation
     erreurs.extend(check_citations_strict(rel, text, collated_fiches))
 
-    # 7. Vivacité HTTP des URLs (si --check-urls)
+    # 7. Propreté éditoriale publique (zéro cuisine interne)
+    erreurs.extend(check_public_cleanliness(rel, text))
+
+    # 8. Vivacité HTTP des URLs (si --check-urls)
     if check_urls:
         all_urls = sorted({normalize_url(u) for u in URL_RE.findall(text)})
         for u in all_urls:
