@@ -1,10 +1,8 @@
 name: Déployer philo.page (GitHub Pages)
 
 on:
-  # Déclenchement manuel seul : GitHub Pages n'est pas activé sur ce dépôt
-  # privé, et `push: branches: [main]` échouait en 404 « Ensure GitHub Pages
-  # has been enabled ». Réactiver plus tard : remettre la ligne
-  # `push: branches: [main]` le jour où Pages sera activé (source : GitHub Actions).
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
