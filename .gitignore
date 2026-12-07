@@ -1,53 +1,30 @@
-# macOS
+# macOS / OS
 .DS_Store
 
-# Editor / OS noise
+# Éditeurs
 *.swp
 *~
 
-# IA tooling configs / state (hors contenu du vault)
-.dsh-plugins/
+# Obsidian & outils d'agents IA locaux
+.obsidian/
 .agents/
 .claude/
-.obsidian/
-.opencode/
-.cursor/
 .codex/
+.copilot/
+copilot/
+.cursor/
 .gemini/
+.opencode/
+.worktrees/
 
 # Python
 __pycache__/
 *.pyc
-.zcode/
 
-# Worktrees git (autre arbre de travail, autre branche)
-.worktrees/
-
-# État local des outils d'exécution (cache, hors contenu)
-.pi/
-
-# Export wiki externe (artefact généré, hors périmètre de vérification)
-wiki/
-
-# Dossiers d outil Copilot (état local, hors contenu)
-.copilot/
-copilot/
-
-# Site web philo.page (artefacts de build et dépendances Node)
+# Site web philo.page (Node / Astro)
 site/node_modules/
 site/dist/
 site/.astro/
 
-# Termes privés de la machine (voir scripts/hygiene_check.py)
+# Termes privés locaux (voir scripts/hygiene_check.py)
 private_terms.txt
-
-# veille locale (artefacts de session)
-.philowatch.py
-.philowatch.log
-
-# Archives et notes de pilotage locales (hors dépôt public)
-.archive_locale/
-PLAN/
-NOW.md
-TODO.md
-JOURNAL.md

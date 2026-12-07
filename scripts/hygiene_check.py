@@ -31,10 +31,10 @@ ROOT_DOCS = (
     "README.md", "AGENTS.md", "CONTRIBUTING.md", "VERIFICATION.md", "PLAN.md",
 )
 
+TRACKED_DOT_DIRS = {".github", ".collation"}
+
 SKIP_DIRS = {
-    ".git", ".agents", ".archive_locale", ".claude", ".copilot", ".cursor", ".codex", ".gemini",
-    ".dsh-plugins", ".obsidian", ".opencode", ".pi", ".worktrees", ".zcode",
-    "__pycache__", "copilot", "node_modules", "dist", ".astro", "wiki", "PLAN",
+    "__pycache__", "copilot", "node_modules", "dist", "wiki",
 }
 
 SKIP_FILES = {
@@ -43,10 +43,6 @@ SKIP_FILES = {
     # La déclaration des termes privés les contient par nature : la scanner ferait échouer
     # la porte sur le fichier censé la protéger. Il est ignoré par git, donc jamais publié.
     "private_terms.txt",
-    # Fichiers de pilotage locaux ignorés par git (hors dépôt public)
-    "NOW.md",
-    "TODO.md",
-    "JOURNAL.md",
 }
 
 BINARY_EXTS = {
@@ -152,7 +148,10 @@ def check_naming():
 def check_leaks():
     erreurs = []
     for dp, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        dirs[:] = [
+            d for d in dirs
+            if d not in SKIP_DIRS and (not d.startswith(".") or d in TRACKED_DOT_DIRS)
+        ]
         for name in files:
             if name == ".DS_Store":
                 continue
